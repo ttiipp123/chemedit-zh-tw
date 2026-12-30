@@ -106,8 +106,5 @@ NMR 與模板的程式在 `nmrlab/`，翻譯在 `universal/i18n/zh-TW.json` 與 
 - 打包的元件（Ketcher、React、OpenChemLib 等）各有授權，見 [THIRD-PARTY.md](THIRD-PARTY.md)。
 - 原作者感謝的專案：[Chem](https://github.com/Acylation/obsidian-chem)、[Ketcher 外掛](https://github.com/yuleicul/obsidian-ketcher)、[Ketcher](https://github.com/epam/ketcher)、[SmilesDrawer](https://github.com/reymond-group/smilesDrawer)、[OpenChemLib](https://github.com/Actelion/openchemlib)，以及提出詳細建議的 Alexei195。
 - 若用於研究，請引用原作，見 [CITATION.cff](CITATION.cff)。
-- 本版翻譯與新增程式由 AI（Claude）協助撰寫。
-
-本外掛不在 Obsidian 官方社群目錄。Obsidian 要求衍生版上架須有原作者的書面同意，本版尚未取得。
 
 TopSpin 與 Bruker、ChemDraw、Mnova 是各公司的商標，僅用來說明可開啟的檔案；本專案與這些公司無關。本軟體不提供任何擔保。
