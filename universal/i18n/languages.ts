@@ -3,8 +3,10 @@ import es from "./es.json";
 import hi from "./hi.json";
 import ja from "./ja.json";
 import zh from "./zh.json";
+import zhTW from "./zh-TW.json";
 
 export const LANGUAGES: Record<string, { name: string; texts: Record<string, string> }> = {
+  "zh-tw": { name: "繁體中文（台灣）", texts: zhTW },
   zh: { name: "中文", texts: zh },
   es: { name: "Español", texts: es },
   ja: { name: "日本語", texts: ja },

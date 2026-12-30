@@ -1,15 +1,18 @@
 {
-  "name": "obsidian-chemedit",
-  "version": "1.8.0",
-  "description": "Draw, edit, and preview chemical structures and reactions (SMILES, MOL:.mol, Chemdraw:.cdxml) using Ketcher.",
+  "name": "obsidian-chemedit-zh-tw",
+  "version": "0.1.0",
+  "description": "Unofficial Traditional Chinese (Taiwan) edition of ChemEdit for Obsidian, with native import of processed Bruker 1D NMR. Based on ChemEdit 1.8.0 by Ruzal Sitdikov.",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
     "build": "node universal/plugin/net-check.mjs . && node compat-check.mjs && node esbuild.config.mjs production && node clean-css.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.check.json"
+    "typecheck": "tsc --noEmit -p tsconfig.check.json",
+    "test": "node tests/run.mjs",
+    "audit": "node tools/zh-tw-audit.mjs",
+    "release": "node tools/release.mjs"
   },
   "keywords": [],
-  "author": "Ruzal",
+  "author": "Ruzal Sitdikov (original ChemEdit); unofficial zh-TW edition contributors",
   "license": "GPL-3.0-or-later",
   "dependencies": {
     "ketcher-core": "^3.21.0",
@@ -29,7 +32,8 @@
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
     "obsidian": "^1.16.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "yaml": "^1.10.3"
   },
   "overrides": {
     "glob": "^15.0.17",

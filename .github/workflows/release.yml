@@ -1,9 +1,8 @@
-# Builds the ChemEdit (Ketcher) Obsidian plugin.
+# Builds the unofficial Traditional Chinese edition of ChemEdit.
 #   Actions → "Release Obsidian Plugin" → Run workflow → download main.js, manifest.json, styles.css from the run (Artifacts)
-#   Push a tag equal to the manifest version, e.g. 1.4.4 (no "v")
+#   Push a tag equal to the manifest version, e.g. 0.1.0 (no "v")
 #                                       → also makes a DRAFT release with the three plugin files.
-#                                         Publish it on the Releases page: Obsidian picks up the update,
-#                                         and Zenodo archives it and gives the version a DOI.
+#                                         Publish it by hand on the Releases page after checking it.
 name: Release Obsidian Plugin
 
 on:
@@ -30,8 +29,14 @@ jobs:
       - name: Install (exactly what package-lock.json says)
         run: npm ci
 
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
+
+      - name: Package
+        run: npm run release
 
       - name: Check tag matches manifest.json version
         if: startsWith(github.ref, 'refs/tags/')
@@ -44,7 +49,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: chemedit-obsidian-plugin
+          name: chemedit-zh-tw
           path: |
             main.js
             manifest.json
@@ -64,11 +69,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          name: ChemEdit ${{ github.ref_name }}
-          generate_release_notes: true
+          name: ChemEdit 繁體中文版（非官方） ${{ github.ref_name }}
           body: |
-            Install: put `main.js`, `manifest.json` and `styles.css` in `<vault>/.obsidian/plugins/chemedit/`, or update from Obsidian → Community plugins.
+            非官方衍生版，原作為 Ruzal Sitdikov 的 [ChemEdit](https://github.com/ruzx/obsidian-chemedit)（GPL-3.0-or-later）。
+
+            **BRAT 安裝**：執行「BRAT: Add a beta plugin for testing」，貼上 `ttiipp123/chemedit-zh-tw`。
+            **手動安裝**：把 `main.js`、`manifest.json`、`styles.css` 放進 `<儲存庫>/.obsidian/plugins/chemedit-zh-tw/`，重新啟動後啟用。只支援電腦版。請先停用原版 ChemEdit。
+
+            功能、限制與隱私見 [README](https://github.com/ttiipp123/chemedit-zh-tw#readme)，修改內容見 [CHANGELOG](https://github.com/ttiipp123/chemedit-zh-tw/blob/main/CHANGELOG.md)。NMR 功能目前只用合成資料驗證過。
           files: |
-            main.js
-            manifest.json
-            styles.css
+            dist/chemedit-zh-tw-*/*
+            dist/*.zip

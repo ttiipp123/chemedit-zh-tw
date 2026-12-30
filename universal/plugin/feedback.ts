@@ -37,7 +37,6 @@ export function captureErrors(): () => void {
 
 /** What the feedback modal needs from the plugin object (both versions provide it). */
 export interface FeedbackHost { app: App; manifest: { id: string; version: string; name?: string }; settings: object; repoUrl?: string }
-const DEFAULT_REPO = "https://github.com/ruzx/obsidian-chemedit";
 
 function systemInfo(p: FeedbackHost): string {
   const s = p.settings as Record<string, unknown>;
@@ -75,7 +74,7 @@ export class FeedbackModal extends Modal {
     this.modalEl.addClass("ce-fb-modal");
     this.titleEl.setText("Report a problem or suggestion");
     const c = this.contentEl;
-    c.createDiv({ cls: "ce-lab-muted", text: "Your report opens as a prefilled GitHub issue (you can edit it there before sending) — or copy it and send it any other way." });
+    c.createDiv({ cls: "ce-lab-muted", text: this.plugin.repoUrl ? "Your report opens as a prefilled GitHub issue (you can edit it there before sending) — or copy it and send it any other way." : "This edition has no public issue page yet. Copy the report and give it to the person who gave you the plugin. Please do not send it to the author of the original ChemEdit." });
     new Setting(c).setName("Type").addDropdown((d) => d.addOptions(KINDS).setValue(this.kind).onChange((v) => { this.kind = v as Kind; }));
     const ta = c.createEl("textarea", { cls: "ce-fb-text", attr: { rows: "7", placeholder: "What happened, or what would you like? The first line becomes the title. For a bug: what you did, what you expected, what you saw." } });
     ta.value = this.text;
@@ -85,10 +84,11 @@ export class FeedbackModal extends Modal {
     const prev = c.createEl("pre", { cls: "ce-fb-info", text: systemInfo(this.plugin) });
     const row = new Setting(c);
     row.addButton((b) => b.setButtonText("Copy to clipboard").onClick(async () => { if (await this.copy()) new Notice("Report copied"); }));
-    row.addButton((b) => b.setButtonText("Open GitHub issue").setCta().onClick(async () => {
+    const repo = this.plugin.repoUrl;
+    if (repo) row.addButton((b) => b.setButtonText("Open GitHub issue").setCta().onClick(async () => {
       if (!this.text.trim()) { new Notice("Write a few words first"); return; }
       const { title, body } = buildReport(this.plugin, this.kind, this.text, this.info);
-      const { url, truncated } = issueUrl(this.plugin.repoUrl || DEFAULT_REPO, title, body, PLAT.isWin ? 1900 : 7000); // Windows passes only about 2000 characters to the browser
+      const { url, truncated } = issueUrl(repo, title, body, PLAT.isWin ? 1900 : 7000); // Windows passes only about 2000 characters to the browser
       if (truncated) await this.copy();
       openOnline(url);
       if (truncated) new Notice("The text was long — the full report is on your clipboard");

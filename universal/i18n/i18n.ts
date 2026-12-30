@@ -22,7 +22,8 @@ export function obsidianLanguage(): string {
 
 /** choice = the setting ("auto", "en", "zh" …); obsidian = obsidianLanguage(). Unknown languages give English. */
 export function setLanguage(choice: string | undefined, obsidian = "en"): string {
-  const want = (!choice || choice === "auto" ? obsidian : choice).toLowerCase();
+  const asked = (!choice || choice === "auto" ? obsidian : choice).toLowerCase().replace(/_/g, "-");
+  const want = /^zh-(tw|hk|mo|hant)\b/.test(asked) ? "zh-tw" : asked; // regions that write Traditional Chinese
   code = LANGUAGES[want] ? want : LANGUAGES[want.split(/[-_]/)[0]] ? want.split(/[-_]/)[0] : "en";
   cache.clear();
   table = null;
@@ -38,7 +39,9 @@ function build(texts: Record<string, string>): Table {
     const fixed = en.replace(/\{\d\}/g, "");
     if (!/\p{L}{2}/u.test(fixed)) continue; // nothing but placeholders and signs: would match anything
     const parts = en.trim().split(/(\{\d\})/);
-    patterns.push({ re: new RegExp("^" + parts.map((p) => (/^\{\d\}$/.test(p) ? `(?<p${p[1]}>[\\s\\S]*?)` : esc(p))).join("") + "$"), head: parts[0], to, size: fixed.length });
+    patterns.push({ re: new RegExp("^" + parts.map((p, i) => (!/^\{\d\}$/.test(p) ? esc(p)
+      // "{0} result{1}{2}": right behind a word and before another value it can only be the plural s
+      : /[a-z]$/.test(parts[i - 1]) && parts[i + 1] === "" && i + 2 < parts.length ? `(?<p${p[1]}>e?s|)` : `(?<p${p[1]}>[\\s\\S]*?)`)).join("") + "$"), head: parts[0], to, size: fixed.length });
   }
   patterns.sort((a, b) => b.size - a.size); // the most specific pattern wins
   return { exact, patterns };
@@ -50,13 +53,23 @@ function find(s: string, deep: number): string | null {
   for (const p of table!.patterns) {
     if (p.head && !s.startsWith(p.head)) continue;
     const m = p.re.exec(s);
-    if (m) return p.to.replace(/\{(\d)\}/g, (_, i) => { const v = m.groups?.["p" + i] ?? ""; return deep ? part(v, deep - 1) : v; });
+    if (!m) continue;
+    const value = (i: string) => { const v = m.groups?.["p" + i] ?? ""; return deep ? part(v, deep - 1) : v; };
+    if (code !== "zh-tw") return p.to.replace(/\{(\d)\}/g, (_, i: string) => value(i));
+    // a space separates Chinese from Latin words, but not Chinese from Chinese: "開啟 {0}" → "開啟 EXP-001", "開啟庫存"
+    return p.to.replace(/( ?)\{(\d)\}( ?)/g, (hit: string, a: string, i: string, b: string, at: number) => { const v = value(i); return (HAN.test(v[0] ?? "") && HAN.test(p.to[at - 1] ?? "") ? "" : a) + v + (HAN.test(v[v.length - 1] ?? "") && HAN.test(p.to[at + hit.length] ?? "") ? "" : b); });
   }
   return null;
 }
+const HAN = /\p{Script=Han}/u;
 const PARTS = [" · ", "\n", " — ", ", "];
 /** Signs and counts around a known text: "⚠ Low stock", "+ Add item", "Planned 3", "m (auto) ▾"; or several known texts in a row. */
 function pieces(s: string): string | null {
+  // "Could not show this file: <reason of the system>": the part before the colon is a text of its own
+  for (let i = s.indexOf(":"); i > 0 && i < s.length - 1; i = s.indexOf(":", i + 1)) {
+    const head = table!.exact.get(s.slice(0, i + 1));
+    if (head !== undefined) { const rest = s.slice(i + 1); return head + part(/：$/.test(head) ? rest.trimStart() : rest, 1); }
+  }
   const m = /^([^\p{L}({[]*)([\s\S]*?)(\s*[\d.,]+\s?%?|\s*[▾▸▴→…:]+)?$/u.exec(s);
   if (m && (m[1] || m[3])) { const f = find(m[2], 1); if (f !== null) return m[1] + f + (m[3] ?? ""); }
   for (const sep of PARTS) if (s.includes(sep)) {

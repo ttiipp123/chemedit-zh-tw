@@ -16,7 +16,7 @@ export class ExplainModal extends Modal {
     const wrong = all.flatMap((g) => g.steps).filter((s) => !s.ok).length;
     if (wrong) c.createEl("p", { cls: "chemedit-error", text: "Some values differ from the table (marked ⚠). Please report this." });
     for (const g of all) {
-      c.createEl("h4").append(g.title);
+      c.createEl("h4", { text: g.title });
       const t = c.createDiv({ cls: "ce-sent-wrap" }).createEl("table", { cls: "ce-sent" }), b = t.createEl("tbody");
       for (const s of g.steps) {
         const r = b.createEl("tr");

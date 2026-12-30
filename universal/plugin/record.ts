@@ -20,6 +20,7 @@ import { isoDate, nowHM } from "./dates";
 import { errMsg, str } from "../chem/util";
 import { logError } from "./feedback";
 import { askOnline } from "./net";
+import { t as say } from "../i18n/i18n"; // the printed headings follow the language; the note, its values and the log line stay as written
 
 const MAX_INSIDE = 60e6; // bytes of attached originals; larger ones are listed with their checksum only
 export const TYPES: Record<string, string> = { md: "text/markdown", pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", csv: "text/csv", txt: "text/plain", jdx: "chemical/x-jcamp-dx", cdxml: "chemical/x-cdxml", zip: "application/zip" };
@@ -70,28 +71,28 @@ export async function buildRecord(plugin: ChemEditPlugin, file: TFile): Promise<
 
   pdf.heading(`${code}${d.title ? " · " + str(d.title) : ""}`, 1);
   const user = plugin.settings.userName;
-  pdf.text([["Project", d.project], ["Date", d.date], ["Status", d.status ?? "Planned"], ["Author", user]].filter(([, v]) => v).map(([k, v]) => `${k}: ${str(v)}`).join("   ·   "), { grey: 0.25 });
-  pdf.text(`Final record made on ${isoDate()} ${nowHM()} (UTC${now.getTimezoneOffset() <= 0 ? "+" : "-"}${Math.abs(now.getTimezoneOffset() / 60)}) with ${plugin.manifest.name} ${plugin.manifest.version}. The original note and files are attached inside this PDF.`, { size: 8, grey: 0.35, after: 8 });
+  pdf.text([["Project", d.project], ["Date", d.date], ["Status", say(d.status ?? "Planned")], ["Author", user]].filter(([, v]) => v).map(([k, v]) => `${say(k as string)}: ${str(v)}`).join("   ·   "), { grey: 0.25 });
+  pdf.text(say(`Final record made on ${isoDate()} ${nowHM()} (UTC${now.getTimezoneOffset() <= 0 ? "+" : "-"}${Math.abs(now.getTimezoneOffset() / 60)}) with ${plugin.manifest.name} ${plugin.manifest.version}. The original note and files are attached inside this PDF.`), { size: 8, grey: 0.35, after: 8 });
 
   const sch = schemeDoc(d);
   if (sch) try { await drawing(sch, pdf.width, 170, true); } catch (e) { logError("record scheme", e); }
   const cond = [["Solvent", d.solvent], ["Temperature", d.temperature], ["Time", d.duration], ["Atmosphere", d.atmosphere], ["Scale", calc.refMmol !== null ? fmtMmol(calc.refMmol) : ""], ["Concentration", calc.concentration !== null ? `${calc.concentration.toFixed(3)} M` : ""]].filter(([, v]) => v);
-  if (cond.length) pdf.text(cond.map(([k, v]) => `${k}: ${str(v)}`).join("   ·   "));
+  if (cond.length) pdf.text(cond.map(([k, v]) => `${say(k as string)}: ${str(v)}`).join("   ·   "));
 
-  pdf.heading("Reagents");
-  pdf.table(["Role", "Compound", "CAS / lot", "MW", "equiv", "n", "m", "V"], calc.rows.map((r) => [r.role + (r.limiting ? " (limiting)" : ""), [str(r.src.name) || "–", low(r.formula)].filter(Boolean).join("\n"), [str(r.src.cas), r.src.lot ? "lot " + str(r.src.lot) : "", r.src.purity ? `${str(r.src.purity)}%` : ""].filter(Boolean).join("\n"), r.mw?.toFixed(2) ?? "", r.role === "solvent" ? "" : fmtEq(r), r.mmol === null ? "" : fmtMmol(r.mmol), r.mass === null ? "" : fmtMass(r.mass), r.volume === null ? "" : fmtVol(r.volume)]), [1.5, 3.4, 1.7, 1, 0.8, 1.3, 1.2, 1.2]);
+  pdf.heading(say("Reagents"));
+  pdf.table([say("Role"), say("Compound"), say("CAS / lot"), say("MW"), "equiv", "n", "m", "V"], calc.rows.map((r) => [say(r.role) + (r.limiting ? ` (${say("limiting")})` : ""), [str(r.src.name) || "–", low(r.formula)].filter(Boolean).join("\n"), [str(r.src.cas), r.src.lot ? "lot " + str(r.src.lot) : "", r.src.purity ? `${str(r.src.purity)}%` : ""].filter(Boolean).join("\n"), r.mw?.toFixed(2) ?? "", r.role === "solvent" ? "" : fmtEq(r), r.mmol === null ? "" : fmtMmol(r.mmol), r.mass === null ? "" : fmtMass(r.mass), r.volume === null ? "" : fmtVol(r.volume)]), [1.5, 3.4, 1.7, 1, 0.8, 1.3, 1.2, 1.2]);
   if (calc.products.length) {
-    pdf.heading("Products");
-    pdf.table(["Compound", "MW", "Theory", "Isolated", "Yield"], calc.products.map((p) => [[str(p.src.name) || "–", low(p.formula)].filter(Boolean).join("\n"), p.mw?.toFixed(2) ?? "", [p.theoryMmol === null ? "" : fmtMmol(p.theoryMmol), p.theoryMass === null ? "" : fmtMass(p.theoryMass)].filter(Boolean).join(", "), [p.isoMmol === null ? "" : fmtMmol(p.isoMmol), p.isoMass === null ? "" : fmtMass(p.isoMass)].filter(Boolean).join(", "), p.yieldPct === null ? "" : `${p.yieldPct.toFixed(1)}%`]), [3, 1, 2, 2, 1]);
+    pdf.heading(say("Products"));
+    pdf.table([say("Compound"), say("MW"), say("Theory"), say("Isolated"), say("Yield")], calc.products.map((p) => [[str(p.src.name) || "–", low(p.formula)].filter(Boolean).join("\n"), p.mw?.toFixed(2) ?? "", [p.theoryMmol === null ? "" : fmtMmol(p.theoryMmol), p.theoryMass === null ? "" : fmtMass(p.theoryMass)].filter(Boolean).join(", "), [p.isoMmol === null ? "" : fmtMmol(p.isoMmol), p.isoMass === null ? "" : fmtMass(p.isoMass)].filter(Boolean).join(", "), p.yieldPct === null ? "" : `${p.yieldPct.toFixed(1)}%`]), [3, 1, 2, 2, 1]);
   }
   const how = explainEln(d, calc);
   if (how.length) {
-    pdf.heading("How the numbers were calculated", 3);
-    pdf.table(["", "Formula", "Numbers", "Result"], how.flatMap((g) => g.steps.map((x, i) => [[i ? "" : g.title, x.what].filter(Boolean).join("\n"), x.rule, x.numbers, x.result + (x.ok ? "" : " (differs from the table)")])), [1.8, 2.4, 3.4, 1.1], 7);
+    pdf.heading(say("How the numbers were calculated"), 3);
+    pdf.table(["", say("Calculation rule"), say("Numbers"), say("Result")], how.flatMap((g) => g.steps.map((x, i) => [[i ? "" : say(g.title), say(x.what)].filter(Boolean).join("\n"), say(x.rule), x.numbers, x.result + (x.ok ? "" : ` (${say("differs from the table")})`)])), [1.8, 2.4, 3.4, 1.1], 7);
   }
   const smiles = [...calc.rows.filter((r) => r.role !== "solvent"), ...calc.products].map((r) => r.src).filter((c) => c.smiles);
-  if (smiles.length) { pdf.heading("Structures as SMILES", 3); for (const c of smiles) pdf.text(`${str(c.name) || "–"}: ${str(c.smiles)}`, { size: 7.5, after: 1 }); }
-  if (str(d.procedure).trim()) { pdf.heading("Procedure"); pdf.text(plain(resolve(str(d.procedure), d, calc)).trim()); }
+  if (smiles.length) { pdf.heading(say("Structures as SMILES"), 3); for (const c of smiles) pdf.text(`${str(c.name) || "–"}: ${str(c.smiles)}`, { size: 7.5, after: 1 }); }
+  if (str(d.procedure).trim()) { pdf.heading(say("Procedure")); pdf.text(plain(resolve(str(d.procedure), d, calc)).trim()); }
 
   // ---- the rest of the note
   const linked = new Map<string, TFile>();
@@ -102,8 +103,8 @@ export async function buildRecord(plugin: ChemEditPlugin, file: TFile): Promise<
       if (attachKind(f.name) === "image") { pdf.image(await picture(new Blob([await app.vault.readBinary(f)]), 1500, true), pdf.width * 0.72, 300); pdf.text(f.name, { size: 7.5, grey: 0.35 }); return; }
       if (STRUCT.test(f.name)) { await drawing(f.extension.toLowerCase() === "cdx" ? parseCdx(await app.vault.readBinary(f)) : parseAny(await app.vault.read(f), formatForExtension(f.extension)), pdf.width * 0.7, 200); return; }
       if (f.extension === "md" && depth < 2) { await body(await app.vault.cachedRead(f), depth + 1); return; }
-      pdf.text(`Attached: ${f.name}`, { style: "i" });
-    } catch (e) { pdf.text(`${f.name} could not be shown here (${errMsg(e)}). The file is attached.`, { style: "i" }); }
+      pdf.text(say(`Attached: ${f.name}`), { style: "i" });
+    } catch (e) { pdf.text(say(`${f.name} could not be shown here (${errMsg(e)}). The file is attached.`), { style: "i" }); }
   };
   const clean = (s: string) => s.replace(/!?\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2").replace(/!?\[\[([^\]]+)\]\]/g, "$1").replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, "$1 ($2)").replace(/(\*\*|__)(.+?)\1/g, "$2").replace(/(^|[\s(])[*_]([^*_]+)[*_](?=[\s).,;:]|$)/g, "$1$2").replace(/<\/?(?:sub|sup|b|i|u|br|small|span|mark)[^>]*>/gi, "").replace(/`([^`]+)`/g, "$1");
   const body = async (src: string, depth: number) => {
@@ -115,10 +116,24 @@ export async function buildRecord(plugin: ChemEditPlugin, file: TFile): Promise<
         const code = L.slice(i + 1, j).join("\n"), lang = fence[2].toLowerCase(); i = j;
         if (lang === "eln") continue;
         if (["smiles", "mol", "chemedit", "cdxml", "ket", "rxn"].includes(lang)) { try { await drawing(parseAny(code.replace(/^\s*(name|width|height|caption):.*$/gm, "").trim()), pdf.width * 0.6, 180); continue; } catch { /* shown as text */ } }
-        if (lang === "chem-attach") { const a = parseAttachBlock(code), f = find(a.file); if (f) await show(f, depth); else pdf.text(`Attached file not found: ${a.file}`, { style: "i" }); if (a.caption) pdf.text(a.caption, { size: 8.5 }); continue; }
+        if (lang === "nmr-lab") { // the data go into the record as a file, with the picture and the values here
+          const f = /^\s*file:\s*["']?(.+?)["']?\s*$/m.exec(code), data = f ? find(f[1]) : null;
+          if (data && plugin.printNmr) try {
+            const p = await plugin.printNmr(code, data);
+            pdf.image(await picture(new Blob([p.svg], { type: "image/svg+xml" }), 2400, false, 2.4), pdf.width, 260);
+            pdf.text(p.facts, { size: 8 });
+            if (p.warning) pdf.text(p.warning, { style: "b" });
+            if (p.rows.length) pdf.table(p.head, p.rows, p.head.map((_, k) => (k === p.head.length - 2 ? 2.4 : k === 2 || k === p.head.length - 1 ? 1.5 : 1)), 7);
+            if (p.text) pdf.text(p.text);
+            pdf.text(say(`Redrawn by ChemEdit from ${data.name}, not a TopSpin plot. SHA-256 (1r): ${p.hash}`), { size: 7, grey: 0.35, after: 8 });
+            continue;
+          } catch (e) { logError("record spectrum", e); }
+        }
+        if (lang === "chem-attach") { const a = parseAttachBlock(code), f = find(a.file); if (f) await show(f, depth); else pdf.text(say(`Attached file not found: ${a.file}`), { style: "i" }); if (a.caption) pdf.text(a.caption, { size: 8.5 }); continue; }
         if (code.trim()) pdf.text(`[${lang || "code"}]\n${code}`, { size: 7.5, indent: 10, grey: 0.25 });
         continue;
       }
+      if (/^\s*%%.*%%\s*$/.test(l)) continue; // an Obsidian comment is hidden in the note, too; the attached original has it
       const h = /^(#{1,6})\s+(.*)$/.exec(l);
       if (h) { pdf.heading(clean(h[2]), Math.min(3, h[1].length + depth)); continue; }
       if (/^\s*\|.*\|\s*$/.test(l) && /^\s*\|[\s:|-]+\|\s*$/.test(L[i + 1] ?? "")) {
@@ -130,7 +145,7 @@ export async function buildRecord(plugin: ChemEditPlugin, file: TFile): Promise<
       const embeds = [...l.matchAll(/!\[\[([^\]]+)\]\]/g)], rest = l.replace(/!\[\[[^\]]+\]\]/g, "").trim();
       if (rest) { const li = /^(\s*)([-*+]|\d+\.)\s+(.*)$/.exec(l); if (li && !embeds.length) pdf.text(`${/\d/.test(li[2]) ? li[2] : "•"} ${clean(li[3])}`, { indent: 8 + Math.min(40, li[1].length * 4), after: 1 }); else pdf.text(clean(rest.replace(/^>\s?/, "")), { style: /^\*[^*].*[^*]\*$/.test(rest) ? "i" : "n" }); }
       else if (!embeds.length) pdf.space(3);
-      for (const e of embeds) { const f = find(e[1]); if (f) await show(f, depth); else pdf.text(`File not found: ${e[1]}`, { style: "i" }); }
+      for (const e of embeds) { const f = find(e[1]); if (f) await show(f, depth); else pdf.text(say(`File not found: ${e[1]}`), { style: "i" }); }
       // a linked (not embedded) file belongs to the record, a linked note does not
       for (const e of l.replace(/!\[\[[^\]]+\]\]/g, "").matchAll(/\[\[([^\]]+)\]\]/g)) { const f = find(e[1]); if (f?.extension === "md") linked.delete(f.path); }
     }
@@ -151,11 +166,11 @@ export async function buildRecord(plugin: ChemEditPlugin, file: TFile): Promise<
     if (fits) { sum += data.length; inside.push({ name, data, type: TYPES[f.extension.toLowerCase()] ?? "application/octet-stream" }); }
     files.push({ name, size: data.length, hash: await sha256(data), inside: fits });
   }
-  pdf.heading("Files and checksums");
-  pdf.table(["File", "Size", "SHA-256", "In this PDF"], files.map((f) => [f.name, size(f.size), f.hash, f.inside ? "yes" : "no, too large"]), [2.4, 0.8, 5, 0.9], 7);
+  pdf.heading(say("Files and checksums"));
+  pdf.table([say("File"), say("Size"), "SHA-256", say("In this PDF")], files.map((f) => [f.name, size(f.size), f.hash, say(f.inside ? "yes" : "no, too large")]), [2.4, 0.8, 5, 0.9], 7);
   const changes = Array.isArray(d.changes) ? (d.changes as unknown[]).map(str) : [];
-  if (changes.length) { pdf.heading("Change log"); for (const c of changes) pdf.text(c, { size: 8, after: 1 }); }
-  pdf.sign([`Author${user ? ": " + user : ""} (date, signature)`, "Witness, read and understood (name, date, signature)"]);
+  if (changes.length) { pdf.heading(say("Change log")); for (const c of changes) pdf.text(c, { size: 8, after: 1 }); }
+  pdf.sign([`${say("Author")}${user ? ": " + user : ""} (${say("date, signature")})`, say("Witness, read and understood (name, date, signature)")]);
   return { bytes: await pdf.bytes({ title: `${code} final record`, author: user || undefined, footer: `${code} · note SHA-256 ${noteHash.slice(0, 32)}…`, files: inside, date: now }), files, noteHash };
 }
 

@@ -276,7 +276,7 @@ export const CALCS: CalcDef[] = [
   },
   {
     id: "ligation", title: "Ligation insert amount", group: "Bio", icon: "link", desc: "Insert mass for a molar insert:vector ratio.",
-    fields: [{ k: "vector_kb", l: "Vector", u: "kb" }, { k: "vector_ng", l: "Vector", u: "ng" }, { k: "insert_kb", l: "Insert", u: "kb" }, { k: "ratio", l: "Insert:vector" }],
+    fields: [{ k: "vector_kb", l: "Vector", u: "kb" }, { k: "vector_ng", l: "Vector", u: "ng" }, { k: "insert_kb", l: "DNA insert", u: "kb" }, { k: "ratio", l: "Insert:vector" }],
     results: [{ k: "ng", l: "Insert needed", u: "ng", d: 1, hero: true }],
     example: { vector_kb: 5.4, vector_ng: 50, insert_kb: 1.2, ratio: 3 },
     calc: (d) => ({ v: { ng: n(d.vector_kb) ? (z(d.insert_kb) / z(d.vector_kb)) * z(d.vector_ng) * z(d.ratio, 3) : null } }),

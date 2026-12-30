@@ -3,8 +3,9 @@
 // A text that is missing here is shown in English. When Ketcher is updated, take the files of the same version again.
 import { i18n } from "ketcher-react";
 import zh from "./zh.json";
+import zhTW from "./zh-TW.json"; // written for this plugin from the English texts
 
-const BUNDLES: Record<string, { code: string; texts: Record<string, unknown> }> = { zh: { code: "zh-CN", texts: zh } };
+const BUNDLES: Record<string, { code: string; texts: Record<string, unknown> }> = { zh: { code: "zh-CN", texts: zh }, "zh-tw": { code: "zh-TW", texts: zhTW } };
 
 /** Language of the drawing window; a language without texts gives English. Never throws. */
 export function setKetcherLanguage(language: string): void {

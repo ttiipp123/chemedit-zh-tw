@@ -1,3 +1,36 @@
+# 變更說明
+
+## 繁體中文版（非官方）0.1.0，2026-12-30
+
+衍生自 Ruzal Sitdikov 的 [ChemEdit 1.8.0](https://github.com/ruzx/obsidian-chemedit)（commit `9cc27b0`），GPL-3.0-or-later。
+
+**新增**
+
+- 台灣繁體中文介面（`zh-TW`），含 Ketcher 編輯視窗，為預設語言；附字串覆蓋、譯文佔位符、正體字與台灣用語的自動稽核。
+- Bruker 1D 已處理圖譜：唯讀匯入、檢視、標峰、積分、歸屬、CSV 與 SVG 匯出（`nmr-lab` 區塊，程式在 `nmrlab/`）。
+- 插入 TopSpin 匯出的 PDF、PNG、SVG 原檔，並記錄 SHA-256。
+- 實驗、NMR、文獻、批次四種研究模板。
+
+**修改**
+
+- 外掛 ID 改為 `chemedit-zh-tw`，可與原版分開安裝；偵測到另一個 ChemEdit 正在執行時不載入。
+- 新實驗預設使用研究模板，可在設定改回原作的模板。
+- 正式紀錄（PDF）的標題跟著介面語言，加入 `nmr-lab` 的圖譜與數值；Obsidian 註解（`%% … %%`）不再印出，附在 PDF 內的原始筆記仍保留。
+- `.eln` 匯出包含 `nmr-lab` 的資料檔。「再做一次」不會帶入舊圖譜。
+- 命令插入的範例文字跟著介面語言。
+- 「回報問題」改連到本版的儲存庫，不再送往原作者。
+- 移除 `.zenodo.json`，避免本版被登記到原作者的 Zenodo 紀錄。`main.js` 不再放進版本控制，改由 Releases 提供。
+
+**修正（原作 1.8.0 就有的問題）**
+
+- 區塊選單提供 `eln-list`，但桌面版沒有顯示它。
+- 部分含複數的訊息在翻譯後會留下多餘的 `s`。
+- 約 50 處介面文字（3D 檢視、指令碼、徽章等）沒有經過翻譯。
+
+---
+
+以下是原作 ChemEdit 的變更紀錄（Ruzal Sitdikov）。
+
 # Changes
 
 What changed in each version of ChemEdit. Downloads are on the [Releases page](https://github.com/ruzx/obsidian-chemedit/releases). How to use it: [ChemEdit guide](https://ruzx.github.io/chemedit-guide/).

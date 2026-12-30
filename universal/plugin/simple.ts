@@ -11,7 +11,7 @@ export interface SimpleHost { settings: { simpleMode: boolean } }
 const COMMANDS = new Set([
   "open-start", "simple-mode", "insert-structure", "insert-new-molecule", "insert-inline-structure", "insert-inline-molecule",
   "edit-structure-at-cursor", "edit-inline-molecule-at-cursor", "paste-structure", "new-experiment", "open-lab", "open-eln-dashboard",
-  "open-lab-inventory", "lab-photo", "recover-drawing", "report-problem",
+  "open-lab-inventory", "lab-photo", "nmr-import-bruker", "nmr-insert-original", "research-templates", "recover-drawing", "report-problem",
 ]);
 
 /** Settings of simple mode, by their English name. */

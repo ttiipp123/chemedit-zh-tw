@@ -225,6 +225,7 @@
 "Insert mass for a molar insert:vector ratio.": "给定插入片段:载体摩尔比所需的插入片段质量。",
 "Vector": "载体",
 "Insert": "插入",
+"DNA insert": "插入",
 "Insert:vector": "插入片段:载体",
 "Insert needed": "所需插入片段",
 "Protocol checklist": "实验步骤清单",

@@ -1,166 +1,113 @@
-# ChemEdit
+# ChemEdit 繁體中文版（非官方）
 
-**Bring chemistry to Obsidian: draw with the full Ketcher editor, open ChemDraw files, and keep your lab notebook next to your notes.**
+在 Obsidian 裡畫化學結構、寫實驗紀錄、讀 Bruker NMR 圖譜的外掛，介面為台灣繁體中文。
 
-[**Guide**](https://ruzx.github.io/chemedit-guide/ketcher/) · [Install](#install) · [Features](#features) · [Privacy](#privacy) · [Limits](#known-limitations) · [What is new](CHANGELOG.md) · [Questions](https://github.com/ruzx/obsidian-chemedit/issues)
+> **這是非官方的衍生版本。** 原作是 **Ruzal Sitdikov** 的 [ChemEdit](https://github.com/ruzx/obsidian-chemedit)（GPL-3.0-or-later）。本版由 1.8.0（commit `9cc27b0`）修改而來，與原作者沒有合作關係，也未經原作者審閱。本版的問題請回報到[這裡](https://github.com/ttiipp123/chemedit-zh-tw/issues)，不要打擾原作者。想用官方版，請在 Obsidian 社群外掛搜尋 **ChemEdit**。
+>
+> *Unofficial Traditional Chinese (Taiwan) derivative of [ChemEdit](https://github.com/ruzx/obsidian-chemedit) by Ruzal Sitdikov, GPL-3.0-or-later. What was changed: [CHANGELOG.md](CHANGELOG.md).*
 
-**Not sure which one? Take [ChemEdit Universal](https://github.com/ruzx/ChemEdit-Universal).** It is the simplest and fastest version and also works on phones. This version has the full Ketcher editor, also for biological sequences. It is for computers only and larger (about 44 MB).
+[安裝](#安裝) · [功能](#功能) · [NMR](#nmr) · [隱私](#隱私) · [已知限制](#已知限制) · [變更說明](CHANGELOG.md) · [授權](#來源與授權)
 
-**Your data stays with you.** ChemEdit collects no data: no account, no telemetry. It works offline, and your notes and structures stay in your vault. Only looking up a structure, name, CAS number or hazard symbol goes online, and [you can turn that off](#privacy).
+![在筆記裡檢視 ¹H 圖譜（合成測試資料）](docs/zh-tw/nmr-light.png)
 
-[中文](https://ruzx.github.io/chemedit-guide/zh/) · [Español](https://ruzx.github.io/chemedit-guide/es/) · [日本語](https://ruzx.github.io/chemedit-guide/ja/) · [हिन्दी](https://ruzx.github.io/chemedit-guide/hi/)
+## 安裝
 
-<img width="800" alt="Drawing a structure in ChemEdit" src="https://github.com/user-attachments/assets/9d282240-cb11-434c-a60f-466b912d9b04" />
+只支援**電腦版** Obsidian 1.7.2 以上。外掛 ID 是 `chemedit-zh-tw`。
 
-## What it does
+如果已安裝 ChemEdit 或 ChemEdit Universal，請先停用。它們使用相同的程式碼區塊，不能同時執行；本版偵測到時會停止載入並提醒你，不會改動筆記。
 
-- **Draw** molecules, reactions and biological sequences in the Ketcher editor.
-- **Write experiments.** The reagent table calculates masses, equivalents and yields.
-- **Find structures.** Draw a fragment and search your notes, compounds and inventory.
-- **Open ChemDraw files**, or paste from ChemDraw with `Ctrl/Cmd+V`.
-- **Keep your data.** Everything is in plain Markdown notes in your own vault.
+### 用 BRAT 安裝（可自動更新）
 
-You need only a part of it? Most features can be turned off in the settings.
+1. 在「設定 → 社群外掛」安裝並啟用 **BRAT**。
+2. 執行命令「BRAT: Add a beta plugin for testing」。
+3. 貼上 `ttiipp123/chemedit-zh-tw`，版本選 `0.1.0` 或 Latest，按「Add plugin」。
+4. 到「設定 → 社群外掛」啟用「ChemEdit 繁中版（非官方）」。
 
-## Install
+### 手動安裝
 
-1. In Obsidian on a computer, open *Settings → Community plugins → Browse*.
-2. Search for **ChemEdit**, then press *Install* and *Enable*.
-3. A start window opens: draw a structure, start an experiment or open the lab. Later, draw with the hexagon at the top right of a note.
+1. 到 [Releases](https://github.com/ttiipp123/chemedit-zh-tw/releases/latest) 下載 `main.js`、`manifest.json`、`styles.css`。
+2. 放進 `<你的儲存庫>/.obsidian/plugins/chemedit-zh-tw/`（資料夾要自己建立）。
+3. 重新啟動 Obsidian，到「設定 → 社群外掛」啟用。
 
-No plugin icons on the left? Obsidian hides this bar in new vaults: turn on *Settings → Interface → Show ribbon*.
+第一次使用建議先開一個測試儲存庫試用，並備份重要筆記。
 
-ChemEdit starts in *simple mode* with only the everyday commands and settings. Turn it off at the top of the settings to see everything.
+## 功能
 
-Double-click a structure in a note to edit it. The [guide](https://ruzx.github.io/chemedit-guide/ketcher/) shows the rest step by step.
+### 本版新增
 
-## Other versions
+- **台灣繁體中文介面**，預設啟用；設定裡可換回英文或其他語言。
+- **Bruker 1D 圖譜**：匯入、檢視、標峰、積分與歸屬，見[下一節](#nmr)。
+- **研究模板**：用選單插入實驗、NMR、文獻、批次四種模板。實驗模板只有一張理論投料表，下面依序是步驟、實際紀錄、TLC、NMR、歸屬證據與結論；實際用量和觀察留白給你填。
+- **正式紀錄（PDF）** 改為中文，並印出 NMR 圖譜、數值表與檔案的 SHA-256。
 
-- [**ChemEdit Universal**](https://github.com/ruzx/ChemEdit-Universal): the simplest and fastest version, for computers and phones. Use one of the two plugins, not both at once.
-- [**Web app**](https://ruzx.github.io/chemedit/): try it in the browser, without Obsidian.
-- [**Desktop app**](https://github.com/ruzx/chemedit/releases): opens structure files with a double-click.
+### 沿用原作
 
----
+- Ketcher 結構與反應編輯器；可開啟 ChemDraw（`.cdx`、`.cdxml`）、Molfile、SDF 等檔案。
+- 實驗紀錄簿：投料表自動計算質量、當量與產率，列出每個數值的算式；可鎖定實驗，並匯出 `.eln`。
+- 化合物、庫存、訂單、設備、狀態看板、合成地圖、計算器與 NMR 預測。
 
-# More details
+操作教學請看原作者的[使用指南](https://ruzx.github.io/chemedit-guide/ketcher/)（有英文與簡體中文等版本）。
 
-[Features](#features) · [Open and transparent](#open-and-transparent) · [Privacy](#privacy) · [Known limitations](#known-limitations) · [File formats](#file-formats-and-trademarks) · [For developers](#for-developers) · [Citing](#citing) · [Thanks](#thanks) · [Related plugins](#related-plugins) · [License](#license)
+## NMR
 
-## Features
+![四種研究模板](docs/zh-tw/templates.png)
 
-<img width="800" alt="The lab notebook in action" src="https://github.com/user-attachments/assets/5a4a6d77-9652-4501-8ce9-5ff0cb226953" />
+**匯入**：打開筆記，執行「匯入 Bruker 1D NMR（唯讀）」，選 TopSpin 的資料集資料夾或 `.zip`。能用的是**已在 TopSpin 處理過的一維圖譜**（`pdata/<PROCNO>/1r` 與 `procs`）。原始資料夾只讀不寫；外掛把所需檔案原封不動打包成一個 `.bruker.zip` 放進儲存庫，圖譜從這個檔案讀取。
 
-### Drawing
+**檢視與標註**
 
-- `smiles`, `mol` and other blocks. The drawings follow light and dark mode.
-- Styles: ACS, RSC, Wiley, Thieme (Synthesis, Synlett), Adv. Synth. Catal., Helvetica and *Totally Synthetic*.
-- Structures inside a sentence: `$smiles=CCO`, or the command *Draw new inline molecule*.
-- Files in a note, also with a size: `![[file.cdxml|400x300]]`.
-- A chemistry toolbar in Canvas and Excalidraw, and a 3D viewer.
-- Edits `.mol`, `.rxn`, `.cdxml`, `.ket` and `.sdf`. Reads ChemDraw `.cdx`, DataWarrior `.dwar` and ChemDraw drawings inside Word, PowerPoint and Excel files. Sequences (FASTA, HELM and others) open in Ketcher's macromolecule mode.
+- ppm 軸由大到小；拖曳放大、按兩下顯示全圖、`Ctrl/Cmd + 滾輪` 縮放，也能用鍵盤操作。
+- 手動標峰、拖曳積分、選一個訊號當積分基準。工具會提出多重性與 *J*（Hz），請自行確認。
+- 訊號可對應結構上的原子，也可寫備註和 `[[筆記連結]]`。
+- 溶劑、頻率、溫度、EXPNO、PROCNO 由檔案帶入；檔案沒有的欄位顯示「未確認」，手動輸入的會加註。
 
-### Lab notebook
+**不會替你做的事**：不猜結構；不自動填 H 數；¹³C 積分不換算成 H 數，也不歸一化。「自動找出候選訊號」的結果標為「自動」，由你確認。
 
-- Reagents are suggested from your inventory and earlier experiments.
-- A procedure in ACS style follows the table.
-- Write the code, for example RS253, on a paper next to the flask or TLC plate: the photo goes to that experiment.
-- Finished experiments are locked. A mark shows if a locked table was changed later.
-- Automatic backups of all notes with a reagent table (turn them on in the settings).
-- Final record: one PDF with the original files, a SHA-256 checksum and an optional time stamp.
-- Spectra, attachments and a Supporting Information draft.
+**TopSpin 原圖**：「插入原始圖譜」可放入 TopSpin 匯出的 PDF、PNG、SVG。檔案不經修改，筆記會記下 SHA-256。
 
-### Lab and planning
+**匯出**：訊號表 CSV、全圖數據點 CSV、向量 SVG。SVG 註明是重繪圖，並非 TopSpin 原圖。本外掛**不產生** TopSpin 原生格式。
 
-- Inventory from one `.csv`, `.xlsx` or `.dwar` file, searched by substructure, text, CAS number, formula or mass.
-- Status board, synthesis plans and maps, calculators, units with uncertainty and offline NMR prediction.
+## 隱私
 
-![Lab overview](docs/screenshots/lab-overview.png)
+沒有帳號，也沒有遙測；NMR 資料與計算都在你的電腦上處理。
 
-![Synthesis plan](docs/screenshots/synthesis-plan.png)
+只有查詢會連網：開啟「線上查詢」時，你查的名稱、CAS 或結構會送到 PubChem、NCI/CACTUS 或 OPSIN。這項沿用原作，**預設開啟**，可在設定關閉；設定裡的「送出到網路的內容」會列出每次請求。「分享連結」會打開原作者的網頁檢視器，實驗內容放在網址 `#` 之後，不會送到伺服器，但拿到連結的人都看得到。
 
-### Languages
+## 已知限制
 
-English, 中文, Español, 日本語 and हिन्दी. ChemEdit follows the language of Obsidian; notes and data are never translated. The Ketcher drawing window itself is in English or Chinese; [ChemEdit Universal](https://github.com/ruzx/ChemEdit-Universal) is translated completely. [Add or correct a language](universal/i18n/README.md).
+- **NMR 只用合成資料驗證過**（¹H、¹³C、³¹P），還沒用真實儀器檔案測試，也沒有把 `.bruker.zip` 放回 TopSpin 開啟驗證。請先拿幾張熟悉的圖譜比對化學位移與積分。
+- 不支援 2D 圖譜，也不能處理只有 FID 的資料；沒有相位、基線校正或重新定標，請先在 TopSpin 完成。虛部 `1i` 會一併保存，但不顯示。
+- 積分是範圍內的直接加總，不做基線校正，重疊峰無法分開。
+- Ketcher 視窗中環狀模板與元素按鈕的滑鼠提示仍是英文（寫死在 Ketcher 內）。
+- 投料表自動產生的實驗段落是英文，方便用於論文；`.eln` 檔內的欄位也保留英文。
+- 研究模板只有中文。日文、西班牙文、印地文、簡體中文介面仍可用，但本版新增的文字會顯示英文。
+- 不支援手機與平板。`main.js` 約 44 MB，啟動會稍慢。
+- 鎖定與正式紀錄用來防止誤改和追查變更，並非經認證的 GLP 或 21 CFR Part 11 紀錄。
+- ChemDraw 與 Mnova 檔案不保證完整讀寫，請保留原檔。
 
-### Since when
+## 自行建置
 
-- August 2026: Ketcher editor and lab notebook.
-- September 2026: inventory and structure search.
-- October 2026: synthesis plans, Canvas and Excalidraw toolbar.
-- December 2026: ChemDraw `.cdx` files and paste, NMR prediction, 3D viewer, procedure from the table, photos that file themselves, inventory from one file, lock and final record, five languages, calculation list and open export.
-
-## Open and transparent
-
-- **Every number can be checked.** *Show the calculation* lists the formula and the values behind each mass, amount and yield. The final record has the same list.
-- **You see what leaves your device.** *What was sent online* in the settings lists every request that ChemEdit's own code made: when, to which service and which text. Online lookup has one switch, and [one file](universal/plugin/net.ts) does all of it; the build stops if other code of ChemEdit goes online.
-- **Your work is not locked in.** Notes are plain Markdown. *Open export* packs one experiment or all of them, with files, structures and data, into an `.eln` file, the open format of [The ELN Consortium](https://github.com/TheELNConsortium/TheELNFileFormat). It is a ZIP file that you can also open without ChemEdit.
-- **Tests you can repeat.** The [test scripts and results](https://github.com/ruzx/ChemEdit-Universal/tree/HEAD/tools/validation) of the shared engine are public, including the cases that still fail.
-
-## Privacy
-
-ChemEdit collects no data and has no telemetry. Drawing, calculations, the lab notebook and searching your vault work offline.
-
-**To turn off online search:** open *Settings → ChemEdit* and switch off *Online lookup*. ChemEdit then refuses every such request. It is on when you install ChemEdit, so a reagent name or CAS number that you type into an experiment can be looked up online.
-
-- **Network**: with *Online lookup* on (*Settings → General & file paths*), names and structures you look up go to PubChem, NCI/CACTUS or OPSIN, for example for names, CAS numbers, hazard symbols and *Properties*. Masses are always calculated on your device. *What was sent online* in the settings lists the requests of ChemEdit's own code; the Ketcher library is not covered by this list. Links in the right-click menu open a website with the structure only when you click them. A time stamp for a final record is off; when on, only the checksum of the PDF is sent.
-- **Share link** puts the experiment inside the link, after the `#`. Browsers do not send that part to a server, but anyone who has the link can read it.
-- **Files**: ChemEdit lists the files in your vault to find structures, experiments and inventory. Notes change only through your own actions.
-- **Clipboard**: read when you paste, written when you press a copy button.
-- **Photos**: the experiment code is read on your device; no picture is sent anywhere.
-- **Scripts**: the script engine is off. When you turn it on, it runs the JavaScript files in your own scripts folder.
-
-## Known limitations
-
-- Ketcher does not support every ChemDraw object, so check complex `.cdxml` files after editing.
-- Predicted NMR shifts are estimates: about ±0.2 ppm for ¹H and ±3–5 ppm for ¹³C.
-- Codes in handwriting are sometimes misread; you always check the code before the photo is filed.
-- The experiment lock and its mark show changes and prevent mistakes. They are not access control, and the final record is not a certified (GLP, 21 CFR Part 11) record.
-
-## File formats and trademarks
-
-- ChemDraw (`.cdx`, `.cdxml`) and Mnova (`.mnova`) files belong to commercial programs. No complete, up-to-date public description of them is available, so ChemEdit relies on older public documents and on tests with real files.
-- **Correct reading, editing or saving of these files is not guaranteed.** Parts may be missing, moved or wrong, and a new version of those programs may change the format. Keep the original file, and check the result before you use it in a report, a paper or the lab.
-- ChemEdit is an independent project. It is not made, approved or supported by the makers of ChemDraw or Mnova. Product names and trademarks belong to their owners and are used here only to say which files can be opened.
-- ChemEdit is free and comes without any warranty; see the [licence](LICENSE).
-
-## For developers
+需要 Node.js 22。
 
 ```bash
-npm ci          # exactly the versions in package-lock.json
-npm run build   # → main.js, styles.css
+npm ci
+npm test            # NMR、筆記相容性與繁中字串稽核
+npm run typecheck   # 上游程式原有 22 個型別錯誤，本版沒有增加
+npm run build       # 產生 main.js、styles.css
+npm run release     # 產生 dist/ 內的發行檔、SHA256SUMS.txt 與 zip
 ```
 
-- **By hand**: put `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/ruzx/obsidian-chemedit/releases/latest) into `<vault>/.obsidian/plugins/chemedit/`.
-- **Old notes keep working**: each build checks that all commands, code blocks, settings and file types of earlier versions are still there (`compat-check.mjs`).
-- **Release**: set the same version in `manifest.json`, `package.json`, `versions.json` and `CITATION.cff`, then push a tag with that version and no "v", for example `1.8.0`. GitHub Actions makes a **draft** release; publish it when it looks right.
-- `node sync-check.mjs` lists code that should be the same in ChemEdit and ChemEdit Universal but differs.
+NMR 與模板的程式在 `nmrlab/`，翻譯在 `universal/i18n/zh-TW.json` 與 `ketcher-lang/zh-TW.json`。發現用語不自然，歡迎回報。
 
-## Citing
+## 來源與授權
 
-If ChemEdit helps your work, please cite it: see [CITATION.cff](CITATION.cff) or "Cite this repository" on GitHub.
+- 原作：[ChemEdit](https://github.com/ruzx/obsidian-chemedit)，© 2026 Ruzal Sitdikov，GPL-3.0-or-later。
+- 本版：同樣以 [GPL-3.0-or-later](LICENSE) 發布，完整原始碼就在這個儲存庫；修改內容見 [CHANGELOG.md](CHANGELOG.md)。
+- 打包的元件（Ketcher、React、OpenChemLib 等）各有授權，見 [THIRD-PARTY.md](THIRD-PARTY.md)。
+- 原作者感謝的專案：[Chem](https://github.com/Acylation/obsidian-chem)、[Ketcher 外掛](https://github.com/yuleicul/obsidian-ketcher)、[Ketcher](https://github.com/epam/ketcher)、[SmilesDrawer](https://github.com/reymond-group/smilesDrawer)、[OpenChemLib](https://github.com/Actelion/openchemlib)，以及提出詳細建議的 Alexei195。
+- 若用於研究，請引用原作，見 [CITATION.cff](CITATION.cff)。
+- 本版翻譯與新增程式由 AI（Claude）協助撰寫。
 
-## Thanks
+本外掛不在 Obsidian 官方社群目錄。Obsidian 要求衍生版上架須有原作者的書面同意，本版尚未取得。
 
-A massive thank you to the creators of the [Chem](https://github.com/Acylation/obsidian-chem) and [Ketcher](https://github.com/yuleicul/obsidian-ketcher) Obsidian plugins. Their fantastic work provided the initial inspiration to build this tool. ChemEdit was ultimately born out of a desire to create a dedicated Electronic Lab Notebook (ELN) experience in Obsidian—one that offers seamless, visual molecule editing and native, dynamic interactive support for SMILES, ChemDraw (`.cdxml`) and Mol (`.mol`) files.
-
-- **Alexei195** for the detailed suggestions in [issue 6](https://github.com/ruzx/obsidian-chemedit/issues/6). They shaped the experiment table, the inventory and the `.dwar` support.
-- The reader for DataWarrior structure codes follows [OpenChemLib](https://github.com/Actelion/openchemlib) (BSD-3-Clause; notice in `universal/chem/idcode.ts`).
-- [Ketcher](https://github.com/epam/ketcher) by EPAM Systems, including its Chinese texts (Apache-2.0)
-- [SmilesDrawer](https://github.com/reymond-group/smilesDrawer) by the Reymond Group
-
-## Related plugins
-
-- [Chem](https://github.com/Acylation/obsidian-chem): SMILES structures with SmilesDrawer and RDKit.js.
-- [Ketcher](https://github.com/yuleicul/obsidian-ketcher): the Ketcher editor inside Obsidian.
-- [Chemical Structure Renderer](https://github.com/xaya1001/obsidian-chemical-structure-renderer): SMILES structures with the Ketcher and Indigo service.
-- [LaTeX Suite](https://github.com/artisticat1/obsidian-latex-suite): chemical equations with `mhchem` and `chemfig`.
-- [TikZJax](https://github.com/artisticat1/obsidian-tikzjax): TikZ and `chemfig` figures.
-- [Excalidraw](https://github.com/zsviczian/obsidian-excalidraw-plugin): mechanisms and schemes by hand.
-
-## License
-
-© 2026 Ruzal Sitdikov. ChemEdit is free software under the [GNU General Public License](LICENSE), version 3 or later, from version 1.7.0. You may use, change and share it. If you publish something based on this code, publish its source under the same licence and keep the copyright notice. The libraries inside keep their own licences; Ketcher is Apache-2.0. Versions up to 1.6.2 stay under the MIT licence.
-
-The licence covers the program, not your work: your notes, drawings and data are yours.
-
-AI coding tools: please read the [note for AI tools](AGENTS.md).
+TopSpin 與 Bruker、ChemDraw、Mnova 是各公司的商標，僅用來說明可開啟的檔案；本專案與這些公司無關。本軟體不提供任何擔保。

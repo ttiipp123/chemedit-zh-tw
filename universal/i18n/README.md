@@ -24,3 +24,7 @@ Run `node src/i18n/texts.mjs src` (for ChemEdit with Ketcher: `node universal/i1
 The folder is the same in ChemEdit Universal (`src/i18n/`) and in ChemEdit (`universal/i18n/`). Change it in Universal first, then copy it.
 
 The first translations were made with AI help. Corrections by native speakers are welcome.
+
+## Traditional Chinese edition
+
+`zh-TW.json` was written for Taiwan from the English texts, not converted from `zh.json`. `npm run audit` checks coverage, placeholders, Traditional characters and Taiwan terms. Texts that stay as they are (names, units, formats) are listed in `tools/zh-tw-same.json`. In this edition the fixed headings of the final record (PDF) and the examples of the insert commands follow the language, too.

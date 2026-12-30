@@ -27,6 +27,7 @@ export function filesOf(plugin: ChemEditPlugin, note: TFile, text: string): TFil
   for (const e of c?.embeds ?? []) add(e.link);
   for (const l of c?.links ?? []) { const f = app.metadataCache.getFirstLinkpathDest(l.link.split("#")[0], note.path); if (f && f.extension !== "md") all.set(f.path, f); }
   for (const m of text.matchAll(/^[ \t>]*(`{3,}|~{3,})chem-attach[^\n]*\n([\s\S]*?)\n[ \t>]*\1/gm)) add(parseAttachBlock(m[2]).file);
+  for (const m of text.matchAll(/^[ \t>]*(`{3,}|~{3,})nmr-lab[^\n]*\n([\s\S]*?)\n[ \t>]*\1/gm)) { const f = /^[ \t>]*file:[ \t]*["']?(.+?)["']?[ \t]*$/m.exec(m[2]); if (f) add(f[1]); }
   const dir = ownFolder(note);
   for (const f of dir ? filesIn(dir, note) : []) all.set(f.path, f);
   return [...all.values()].filter((f) => f.extension !== "eln").sort((a, b) => a.path.localeCompare(b.path));
@@ -80,7 +81,7 @@ export async function packEln(plugin: ChemEditPlugin, notes: TFile[], name: stri
   for (const n of notes) { const x = await item(plugin, n, room); if (x) items.push(x); }
   if (!items.length) return null;
   const as = typeof name === "string" ? name : name(items[0].id);
-  return { name: as, count: items.length, data: await writeElnFile(as, items, { author: plugin.settings.userName, program: m.name, version: m.version, url: m.id === "chemedit" ? "https://github.com/ruzx/obsidian-chemedit" : "https://github.com/ruzx/ChemEdit-Universal" }) };
+  return { name: as, count: items.length, data: await writeElnFile(as, items, { author: plugin.settings.userName, program: m.name, version: m.version, url: plugin.repoUrl || "urn:obsidian-plugin:" + m.id }) };
 }
 
 /** One archive for the given experiments, saved next to a single one or in the experiments folder. */

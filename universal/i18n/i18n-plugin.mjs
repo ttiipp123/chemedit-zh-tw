@@ -39,7 +39,7 @@ export function wrapTexts(code, file, runtime) {
     } else if (ts.isNewExpression(n) && n.expression.getText() === "Notice" && n.arguments?.length) wrap(n.arguments[0]);
     else if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(n.left) && ASSIGN.has(n.left.name.text)) {
       if (!(n.left.name.text === "title" && DATA.test(n.left.expression.getText())) && !(inProc && n.left.name.text === "textContent")) wrap(n.right);
-    } else if (ts.isMethodDeclaration(n) && n.name.getText() === "getDisplayText") {
+    } else if (ts.isMethodDeclaration(n) && /^(getDisplayText|getItemText)$/.test(n.name.getText())) {
       const ret = (m) => { if (ts.isReturnStatement(m) && m.expression) wrap(m.expression); else ts.forEachChild(m, ret); }; ret(n);
     }
     ts.forEachChild(n, visit);

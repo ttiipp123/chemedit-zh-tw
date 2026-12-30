@@ -403,9 +403,9 @@ export class ElnRenderer {
     if (!(file instanceof TFile)) return;
     const lc: ElnCtx = { plugin: this.plugin, file, data: d, calc };
     const bar = box.createDiv({ cls: "ce-eln-bar ce-eln-lb" });
-    const locked = isLocked(d), OPEN = ["TLC", "Photo", "Attach", "Analytics", "Conclusion", "Map", "Next step"];
+    const locked = isLocked(d), OPEN = ["TLC", "Photo", "Attach", "NMR", "Analytics", "Conclusion", "Map", "Next step"];
     const b = (icon: string, text: string, fn: () => void | Promise<void>, title?: string) => {
-      if ((locked && !OPEN.includes(text)) || (simple && !["Step", "Photo", "TLC", "Attach"].includes(text))) return;
+      if ((locked && !OPEN.includes(text)) || (simple && !["Step", "Photo", "TLC", "Attach", "NMR"].includes(text))) return;
       const x = bar.createEl("button", { cls: "ce-eln-lbbtn", attr: { "aria-label": title ?? text } });
       setIcon(x.createSpan(), icon);
       x.createSpan({ text });
@@ -417,6 +417,7 @@ export class ElnRenderer {
     b("scan-line", "TLC", () => new TlcModal(lc).open(), "TLC photo → Rf");
     b("camera", "Photo", () => new PhotoModal(lc).open());
     b("paperclip", "Attach", () => attachToExperiment(lc), "Attach files: spectra (JCAMP-DX), Excel/CSV tables, PDFs, images, anything. Kept with the experiment and shown in the note.");
+    if (this.plugin.importNmr) b("activity", "NMR", () => this.plugin.importNmr!(file), "Import Bruker 1D NMR");
     b("filter", "Work-up", () => new StepModal(lc, "workup").open());
     b("columns-3", "Column", () => new ColumnModal(lc).open());
     b("snowflake", "Recryst.", () => new RecrystModal(lc).open());
@@ -978,6 +979,8 @@ export async function duplicateExperiment(app: App, file: TFile, prefix: string)
     for (const p of d.products ?? []) { delete p.mass_isolated; delete p.mmol_isolated; delete p.yield; }
     out = withEln(b, d, ["", `> Repeat of [[${file.basename}]]`]);
   }
+  // measured spectra belong to the first batch, not to its repeat
+  out = out.replace(/^[ \t]*(`{3,})nmr-lab[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*(?:\r?\n)?/gm, "");
   out = out.replace(/^(#\s.*)$/m, (h) => h.split(file.basename).join(code));
   const f = await createExperimentFile(app, folder, code, out, isFolderNote(file));
   await app.fileManager.processFrontMatter(f, (fm: Record<string, unknown>) => { fm.status = "Planned"; fm.date = date; });

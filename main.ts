@@ -4,6 +4,7 @@ import { initExcalidrawBridge } from './ExcalidrawBridge';
 import { initCanvasBridge } from './CanvasBridge';
 
 import { obsidianLanguage, setLanguage } from './universal/i18n/i18n';
+import { inWords } from './examples';
 
 // Modular Imports 
 import { ChemEditSettings, DEFAULT_SETTINGS, ChemEditSettingTab } from './Settings';
@@ -65,6 +66,8 @@ import { Mol3DModal } from './Mol3D';
 import { CDX_VIEW_TYPE, CdxFileView, editCdxCopy, isOfficeFile, openOffice, pickOfficeFile, readStructureFile, saveStructureFile } from './ChemDrawFiles';
 import { CheckModal, activeEditor, announceDraft, checkFile, checkNote, loadDraft, splitNamedSmiles } from './KetcherTools';
 import { UNITS_BLOCK, renderUnits } from './universal/units/block';
+import { importNmr, openTemplates, registerNmrLab } from './nmrlab/index';
+import { SAME_BLOCKS } from './about';
 
 export default class ChemEditPlugin extends Plugin {
     settings: ChemEditSettings;
@@ -97,6 +100,12 @@ export default class ChemEditPlugin extends Plugin {
 
         await this.loadSettings();
         setLanguage(this.settings.language, obsidianLanguage());
+        // two plugins cannot draw the same blocks and open the same files; the notes stay as they are
+        const enabled = (this.app as unknown as { plugins?: { enabledPlugins?: Set<string> } }).plugins?.enabledPlugins;
+        if (SAME_BLOCKS.some((id) => id !== this.manifest.id && enabled?.has(id))) {
+            new Notice('Another ChemEdit is active. Turn it off under Settings → Community plugins, then turn this edition off and on again. Your notes are not changed.', 0);
+            return;
+        }
         this.register(captureErrors());
         this.addSettingTab(new ChemEditSettingTab(this.app, this));
         this.renderer = new ChemRenderer(this);
@@ -110,6 +119,7 @@ export default class ChemEditPlugin extends Plugin {
         this.registerViewsAndProcessors();
         this.registerCommands();
         this.registerContextMenus();
+        registerNmrLab(this);
         this.updateHeaderButtons = headerButtons(this);
         this.addCommand({ id: 'simple-mode', name: 'Simple mode on or off', callback: async () => { await this.setSimple(!this.settings.simpleMode); new Notice(this.settings.simpleMode ? 'Simple mode is on: only the everyday commands and settings are shown.' : 'Simple mode is off: all commands and settings are shown.'); } });
         if (this.settings.enableEln) this.addCommand({ id: 'new-experiment', name: 'New experiment (ELN)', callback: () => this.uni.newExperiment() });
@@ -201,6 +211,7 @@ export default class ChemEditPlugin extends Plugin {
                 if (this.settings.elnTable !== 'classic') { elnTable.render(source, el, ctx); return; }
                 await new SharedElnRenderer(this).renderElnBlock(source, el, ctx);
             });
+            this.registerMarkdownCodeBlockProcessor("eln-list", (source, el, ctx) => elnTable.renderList(source, el, ctx)); // offered in the block picker
             this.registerEditorExtension(elnGuard());
             this.registerEvent(this.app.metadataCache.on('changed', () => invalidateSharedSynthesis()));
             this.registerEvent(this.app.vault.on('delete', () => invalidateSharedSynthesis()));
@@ -251,7 +262,7 @@ export default class ChemEditPlugin extends Plugin {
             }
         });
 
-        const reservedBlocks = new Set(['svg', 'smiles', 'chem-nmr', 'eln', 'md', 'chem-db', 'chem-gallery', 'eln-gallery', 'polymer-eln', 'bio-eln', 'analytical-eln', 'org-helpers', 'matrix-eln', 'synthesis-map', 'synthesis-plan', 'chem-calc', 'eln-board', 'chem-attach', 'chem-units']);
+        const reservedBlocks = new Set(['svg', 'smiles', 'chem-nmr', 'eln', 'md', 'chem-db', 'chem-gallery', 'eln-gallery', 'polymer-eln', 'bio-eln', 'analytical-eln', 'org-helpers', 'matrix-eln', 'synthesis-map', 'synthesis-plan', 'chem-calc', 'eln-board', 'chem-attach', 'chem-units', 'nmr-lab']);
         const allCodeblocks = [...new Set(["mol", "cdxml", "ket", "sdf", "rxn", "inchi", "smarts", "fasta", "sequence", "idt", "helm", "biln", ...this.getSupportedExts()])];
         allCodeblocks.forEach(fmt => { if (!reservedBlocks.has(fmt)) { this.registerMarkdownCodeBlockProcessor(fmt, (s, e, c) => this.renderer.processFileCodeblock(s, e, c, fmt)); } });
 
@@ -668,87 +679,87 @@ ${masterFragments}
 
         this.addCommand({
             id: 'bio-insert-pcr', name: 'Bio: insert PCR master mix template', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`bio-eln\ntype: pcr\ntitle: Genotyping PCR\nreactions: 10\noverage_percent: 10\ntotal_volume_ul: 25\n\ncomponents:\n  - name: 2X Taq Master Mix\n    stock: 2X\n    final: 1X\n  - name: Forward Primer\n    stock: 10 uM\n    final: 0.5 uM\n  - name: Reverse Primer\n    stock: 10 uM\n    final: 0.5 uM\n  - name: Template DNA\n    volume_ul: 1.0\n    add_to_mm_separately: true\n  - name: Nuclease-Free Water\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`bio-eln\ntype: pcr\ntitle: Genotyping PCR\nreactions: 10\noverage_percent: 10\ntotal_volume_ul: 25\n\ncomponents:\n  - name: 2X Taq Master Mix\n    stock: 2X\n    final: 1X\n  - name: Forward Primer\n    stock: 10 uM\n    final: 0.5 uM\n  - name: Reverse Primer\n    stock: 10 uM\n    final: 0.5 uM\n  - name: Template DNA\n    volume_ul: 1.0\n    add_to_mm_separately: true\n  - name: Nuclease-Free Water\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'bio-insert-ligation', name: 'Bio: insert ligation / cloning calculator', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`bio-eln\ntype: ligation\ntitle: pET28a + Insert Ligation\n\nvector_kb: 5.3\nvector_ng: 50\ninsert_kb: 1.2\nratio: 3\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`bio-eln\ntype: ligation\ntitle: pET28a + Insert Ligation\n\nvector_kb: 5.3\nvector_ng: 50\ninsert_kb: 1.2\nratio: 3\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'bio-insert-protocol', name: 'Bio: insert interactive protocol checklist', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`bio-eln\ntype: protocol\ntitle: Plasmid Miniprep\ndate: ${moment().format("YYYY-MM-DD")}\n\nsteps:\n  - text: "Pellet 1-5 mL bacterial overnight culture at 10,000 x g for 3 min."\n    done: false\n  - text: "Resuspend pelleted bacterial cells in 250 uL Buffer P1."\n    done: false\n  - text: "Add 250 uL Buffer P2 and mix thoroughly by inverting the tube 4-6 times."\n    done: false\n  - text: "Add 350 uL Buffer N3 and mix immediately and thoroughly by inverting."\n    done: false\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`bio-eln\ntype: protocol\ntitle: Plasmid Miniprep\ndate: ${moment().format("YYYY-MM-DD")}\n\nsteps:\n  - text: "Pellet 1-5 mL bacterial overnight culture at 10,000 x g for 3 min."\n    done: false\n  - text: "Resuspend pelleted bacterial cells in 250 uL Buffer P1."\n    done: false\n  - text: "Add 250 uL Buffer P2 and mix thoroughly by inverting the tube 4-6 times."\n    done: false\n  - text: "Add 350 uL Buffer N3 and mix immediately and thoroughly by inverting."\n    done: false\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'bio-insert-oligo', name: 'Bio: insert oligo analyzer', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`bio-eln\ntype: oligo_analyzer\ntitle: T7 Promoter Primer\nsequence: "TAATACGACTCACTATAGGG"\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`bio-eln\ntype: oligo_analyzer\ntitle: T7 Promoter Primer\nsequence: "TAATACGACTCACTATAGGG"\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'bio-insert-cell-seeding', name: 'Bio: insert cell seeding calculator', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`bio-eln\ntype: cell_seeding\ntitle: 96-well Plate Seeding\n\ncurrent_cells_per_ml: 1.5e6\ntarget_cells_per_well: 50000\nwells: 96\nvol_per_well_ml: 0.1\noverage_percent: 10\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`bio-eln\ntype: cell_seeding\ntitle: 96-well Plate Seeding\n\ncurrent_cells_per_ml: 1.5e6\ntarget_cells_per_well: 50000\nwells: 96\nvol_per_well_ml: 0.1\noverage_percent: 10\n\`\`\`\n`)); }
         });
 
         this.addCommand({
             id: 'polymer-insert-raft', name: 'Polymer: insert synthesis template (RAFT, ATRP)', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`polymer-eln\ncode: POLY-001\ntype: polymerization\ntitle: RAFT Polymerization of Styrene\n\ntarget_mass_g: 5\ntarget_dp: 100\n\nmonomers:\n  - name: Styrene\n    smiles: C=CC1=CC=CC=C1\n    mol_ratio: 1.0\n\ninitiators:\n  - name: AIBN\n    smiles: CC(C)(C#N)/N=N/C(C)(C)C#N\n    ratio_to_monomer: 0.1\n\nagents:\n  - name: CPDB (RAFT Agent)\n    ratio_to_monomer: 0.01\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`polymer-eln\ncode: POLY-001\ntype: polymerization\ntitle: RAFT Polymerization of Styrene\n\ntarget_mass_g: 5\ntarget_dp: 100\n\nmonomers:\n  - name: Styrene\n    smiles: C=CC1=CC=CC=C1\n    mol_ratio: 1.0\n\ninitiators:\n  - name: AIBN\n    smiles: CC(C)(C#N)/N=N/C(C)(C)C#N\n    ratio_to_monomer: 0.1\n\nagents:\n  - name: CPDB (RAFT Agent)\n    ratio_to_monomer: 0.01\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'polymer-insert-formulation', name: 'Polymer: insert resin formulation (PHR)', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`polymer-eln\ncode: FORM-001\ntype: formulation\ntitle: Epoxy Resin Blend\n\ntarget_mass_g: 10\n\ncomponents:\n  - name: Bisphenol A Diglycidyl Ether\n    smiles: CC(C)(C1=CC=C(OCC2CO2)C=C1)C3=CC=C(OCC4CO4)C=C3\n    phr: 100\n  - name: Amine Hardener\n    phr: 25\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`polymer-eln\ncode: FORM-001\ntype: formulation\ntitle: Epoxy Resin Blend\n\ntarget_mass_g: 10\n\ncomponents:\n  - name: Bisphenol A Diglycidyl Ether\n    smiles: CC(C)(C1=CC=C(OCC2CO2)C=C1)C3=CC=C(OCC4CO4)C=C3\n    phr: 100\n  - name: Amine Hardener\n    phr: 25\n\`\`\`\n`)); }
         });
 
         this.addCommand({
             id: 'analytical-insert-calibration', name: 'Analytics: insert calibration curve (linear regression)', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`analytical-eln\ntype: calibration\ntitle: HPLC Quantification of Caffeine\nsmiles: CN1C=NC2=C1C(=O)N(C(=O)N2C)C\nunits: "µg/mL"\n\nstandards:\n  - name: Std 1\n    conc: 5\n    area: 12500\n  - name: Std 2\n    conc: 10\n    area: 25400\n  - name: Std 3\n    conc: 50\n    area: 126000\n  - name: Std 4\n    conc: 100\n    area: 258000\n\nsamples:\n  - name: Energy Drink A\n    dilution_factor: 10\n    area: 45000\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`analytical-eln\ntype: calibration\ntitle: HPLC Quantification of Caffeine\nsmiles: CN1C=NC2=C1C(=O)N(C(=O)N2C)C\nunits: "µg/mL"\n\nstandards:\n  - name: Std 1\n    conc: 5\n    area: 12500\n  - name: Std 2\n    conc: 10\n    area: 25400\n  - name: Std 3\n    conc: 50\n    area: 126000\n  - name: Std 4\n    conc: 100\n    area: 258000\n\nsamples:\n  - name: Energy Drink A\n    dilution_factor: 10\n    area: 45000\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'analytical-insert-acid-base', name: 'Analytics: insert acid & base prep calculator', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`analytical-eln\ntype: acid_base_prep\ntitle: 1M HCl Preparation\nreagent: Hydrochloric Acid (HCl)\n\ndensity: 1.19\nmw: 36.46\nw_w_percent: 37\n\ntarget_volume_ml: 1000\ntarget_molarity: 1.0\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`analytical-eln\ntype: acid_base_prep\ntitle: 1M HCl Preparation\nreagent: Hydrochloric Acid (HCl)\n\ndensity: 1.19\nmw: 36.46\nw_w_percent: 37\n\ntarget_volume_ml: 1000\ntarget_molarity: 1.0\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'analytical-insert-std-addition', name: 'Analytics: insert standard addition calculator', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`analytical-eln\ntype: standard_addition\ntitle: Lead (Pb) in Water via AAS\nunits: "ppb"\nunknown_volume_ml: 10\n\nstandards:\n  - added_conc: 0\n    area: 0.150\n  - added_conc: 5\n    area: 0.280\n  - added_conc: 10\n    area: 0.410\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`analytical-eln\ntype: standard_addition\ntitle: Lead (Pb) in Water via AAS\nunits: "ppb"\nunknown_volume_ml: 10\n\nstandards:\n  - added_conc: 0\n    area: 0.150\n  - added_conc: 5\n    area: 0.280\n  - added_conc: 10\n    area: 0.410\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'analytical-insert-dilution', name: 'Analytics: insert serial dilution calculator', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`analytical-eln\ntype: serial_dilution\ntitle: Standard Prep\nstock_conc: 1000\nstock_units: "mg/L"\ndiluent: "Methanol"\n\ntargets:\n  - target_conc: 100\n    target_vol: 1000\n  - target_conc: 50\n    target_vol: 1000\n  - target_conc: 10\n    target_vol: 1000\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`analytical-eln\ntype: serial_dilution\ntitle: Standard Prep\nstock_conc: 1000\nstock_units: "mg/L"\ndiluent: "Methanol"\n\ntargets:\n  - target_conc: 100\n    target_vol: 1000\n  - target_conc: 50\n    target_vol: 1000\n  - target_conc: 10\n    target_vol: 1000\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'analytical-insert-hplc-method', name: 'Analytics: insert HPLC/GC method parameters', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`analytical-eln\ntype: hplc_method\ntitle: Method A (Purity)\ninstrument: Agilent 1260\ncolumn: "C18, 50x2.1mm, 1.8µm"\nflow_rate: "0.5 mL/min"\ntemp: "40 °C"\ndetection: "UV 254 nm"\nsolvent_a: "Water + 0.1% FA"\nsolvent_b: "Acetonitrile + 0.1% FA"\n\ngradient:\n  - time: 0.0\n    b_percent: 5\n  - time: 5.0\n    b_percent: 95\n  - time: 6.0\n    b_percent: 95\n  - time: 6.1\n    b_percent: 5\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`analytical-eln\ntype: hplc_method\ntitle: Method A (Purity)\ninstrument: Agilent 1260\ncolumn: "C18, 50x2.1mm, 1.8µm"\nflow_rate: "0.5 mL/min"\ntemp: "40 °C"\ndetection: "UV 254 nm"\nsolvent_a: "Water + 0.1% FA"\nsolvent_b: "Acetonitrile + 0.1% FA"\n\ngradient:\n  - time: 0.0\n    b_percent: 5\n  - time: 5.0\n    b_percent: 95\n  - time: 6.0\n    b_percent: 95\n  - time: 6.1\n    b_percent: 5\n\`\`\`\n`)); }
         });
 
         this.addCommand({
             id: 'org-insert-faradaic', name: 'Org: insert Faradaic efficiency calculator', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`org-helpers\ntype: faradaic_efficiency\ntitle: Ni-Catalyzed CD3-Methylation\n\nproduct_mmol: 0.376\nelectrons_z: 2\ncurrent_mA: 10\ntime_hours: 5\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`org-helpers\ntype: faradaic_efficiency\ntitle: Ni-Catalyzed CD3-Methylation\n\nproduct_mmol: 0.376\nelectrons_z: 2\ncurrent_mA: 10\ntime_hours: 5\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'org-insert-catalyst', name: 'Org: insert catalyst TON/TOF metrics', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`org-helpers\ntype: catalyst_metrics\ntitle: Catalyst Performance\n\nproduct_mmol: 0.376\ncatalyst_mmol: 0.04\ntime_hours: 5\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`org-helpers\ntype: catalyst_metrics\ntitle: Catalyst Performance\n\nproduct_mmol: 0.376\ncatalyst_mmol: 0.04\ntime_hours: 5\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'org-insert-nmr-yield', name: 'Org: insert NMR yield calculator', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`org-helpers\ntype: nmr_yield\ntitle: NMR Yield (vs Mesitylene)\n\ntheory_mmol: 0.2\nproduct_mw: 250.2\nproduct_protons: 2\nproduct_integral: 1.0\n\nstandard_name: Mesitylene\nstandard_mw: 120.19\nstandard_mass_mg: 12.0\nstandard_protons: 3\nstandard_integral: 0.85\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`org-helpers\ntype: nmr_yield\ntitle: NMR Yield (vs Mesitylene)\n\ntheory_mmol: 0.2\nproduct_mw: 250.2\nproduct_protons: 2\nproduct_integral: 1.0\n\nstandard_name: Mesitylene\nstandard_mw: 120.19\nstandard_mass_mg: 12.0\nstandard_protons: 3\nstandard_integral: 0.85\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'org-insert-titration', name: 'Org: insert organometallic titration calculator', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`org-helpers\ntype: titration\ntitle: n-BuLi Titration\n\nstandard_name: Diphenylacetic Acid\nstandard_mw: 212.25\nstandard_mass_mg: 200\n\ntitrant_name: n-BuLi\ntitrant_vol_ml: 0.65\nstoichiometry_ratio: 1\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`org-helpers\ntype: titration\ntitle: n-BuLi Titration\n\nstandard_name: Diphenylacetic Acid\nstandard_mw: 212.25\nstandard_mass_mg: 200\n\ntitrant_name: n-BuLi\ntitrant_vol_ml: 0.65\nstoichiometry_ratio: 1\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'org-insert-chromatography', name: 'Org: insert chromatography (column) calculator', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`org-helpers\ntype: chromatography\ntitle: Column Separation Planning\n\nrf_product: 0.35\nrf_impurity: 0.45\n\ncolumn_diameter_cm: 2.0\nsilica_height_cm: 15.0\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`org-helpers\ntype: chromatography\ntitle: Column Separation Planning\n\nrf_product: 0.35\nrf_impurity: 0.45\n\ncolumn_diameter_cm: 2.0\nsilica_height_cm: 15.0\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'org-insert-green-metrics', name: 'Org: insert green chemistry metrics (PMI / E-factor)', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`org-helpers\ntype: green_metrics\ntitle: Sustainability Metrics\n\ntotal_reagents_mass_g: 1.5\ntotal_solvent_mass_g: 25.0\nproduct_mass_g: 0.8\n\ntarget_product_mw: 250.0\ntotal_reactants_mw: 320.0\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`org-helpers\ntype: green_metrics\ntitle: Sustainability Metrics\n\ntotal_reagents_mass_g: 1.5\ntotal_solvent_mass_g: 25.0\nproduct_mass_g: 0.8\n\ntarget_product_mw: 250.0\ntotal_reactants_mw: 320.0\n\`\`\`\n`)); }
         });
         this.addCommand({
             id: 'org-insert-recrystallization', name: 'Org: insert recrystallization recovery', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`org-helpers\ntype: recrystallization\ntitle: Product Purification\n\ncrude_mass_mg: 1500\nsolvent_name: "EtOH / H2O"\nsolvent_vol_ml: 15.0\n\nrecovered_mass_mg: 1150\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`org-helpers\ntype: recrystallization\ntitle: Product Purification\n\ncrude_mass_mg: 1500\nsolvent_name: "EtOH / H2O"\nsolvent_vol_ml: 15.0\n\nrecovered_mass_mg: 1150\n\`\`\`\n`)); }
         });
 
         this.addCommand({
             id: 'org-insert-matrix', name: 'Org: insert high-throughput experimentation matrix', 
-            editorCallback: (editor: Editor) => { editor.replaceSelection(`\`\`\`matrix-eln\ntitle: Ni-Catalyzed Deaminative Cross-Coupling Screen\nstrategy: Catalyst & Ligand Screen\nscale_mmol: 0.1\nvol_per_vial_ul: 500\noverage_percent: 10\n\nfixed_components:\n  - name: Katritzky Salt\n    mw: 350.2\n    eq: 1.0\n  - name: Aryl Bromide\n    mw: 157.01\n    eq: 1.5\n\nvariables:\n  Catalyst:\n    - name: NiCl2(dme)\n      mw: 219.66\n      eq: 0.1\n    - name: NiBr2(diglyme)\n      mw: 351.6\n      eq: 0.1\n  Ligand:\n    - name: dtbbpy\n      mw: 268.4\n      eq: 0.12\n    - name: terpy\n      mw: 233.3\n      eq: 0.12\n  Reductant:\n    - name: Mn dust\n      mw: 54.9\n      eq: 2.0\n    - name: Zn dust\n      mw: 65.4\n      eq: 2.0\n  Solvent:\n    - DMA\n    - NMP\n\`\`\`\n`); }
+            editorCallback: (editor: Editor) => { editor.replaceSelection(inWords(`\`\`\`matrix-eln\ntitle: Ni-Catalyzed Deaminative Cross-Coupling Screen\nstrategy: Catalyst & Ligand Screen\nscale_mmol: 0.1\nvol_per_vial_ul: 500\noverage_percent: 10\n\nfixed_components:\n  - name: Katritzky Salt\n    mw: 350.2\n    eq: 1.0\n  - name: Aryl Bromide\n    mw: 157.01\n    eq: 1.5\n\nvariables:\n  Catalyst:\n    - name: NiCl2(dme)\n      mw: 219.66\n      eq: 0.1\n    - name: NiBr2(diglyme)\n      mw: 351.6\n      eq: 0.1\n  Ligand:\n    - name: dtbbpy\n      mw: 268.4\n      eq: 0.12\n    - name: terpy\n      mw: 233.3\n      eq: 0.12\n  Reductant:\n    - name: Mn dust\n      mw: 54.9\n      eq: 2.0\n    - name: Zn dust\n      mw: 65.4\n      eq: 2.0\n  Solvent:\n    - DMA\n    - NMP\n\`\`\`\n`)); }
         });
     }
 
@@ -811,6 +822,8 @@ ${masterFragments}
     private firstRun = false;
 
     /** Draw a structure for the open note; without one, the drawing gets a new note. */
+    importNmr(file?: TFile) { importNmr(this, file); }
+
     drawNew() { this.drawInto(this.app.workspace.getActiveViewOfType(MarkdownView)?.editor ?? null); }
 
     private drawInto(editor: Editor | null) {
@@ -843,6 +856,8 @@ ${masterFragments}
                 { icon: 'flask-round', title: 'New experiment', text: 'A note with a reaction table that calculates amounts and yield.', run: () => this.uni.newExperiment() },
                 { icon: 'chem-dashboard', title: 'Open the lab', text: 'All experiments, chemicals, orders and protocols in one place.', run: () => { void this.openLab('overview'); } },
             ] : []),
+            { icon: 'activity', title: 'Import Bruker NMR', text: 'A processed 1D spectrum from TopSpin: zoom, integrate, assign. The original files are only read.', run: () => this.importNmr() },
+            { icon: 'layout-template', title: 'Research templates', text: 'Experiment, NMR spectra, literature or batch, as a new note or in the open one.', run: () => openTemplates(this) },
         ]).open();
     }
 

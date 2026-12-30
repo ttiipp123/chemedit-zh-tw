@@ -1,0 +1,1292 @@
+{
+ "common": {
+  "errors": {
+   "featureNotAvailableInBrowser": "你的瀏覽器不支援此功能"
+  },
+  "button": {
+   "ok": "確定",
+   "cancel": "取消",
+   "save": "儲存",
+   "apply": "套用",
+   "close": "關閉",
+   "yes": "是"
+  },
+  "general": "一般",
+  "decimalPlaces": {
+   "n0": "0",
+   "n1": "1",
+   "n2": "2",
+   "n3": "3",
+   "n4": "4",
+   "n5": "5",
+   "n6": "6",
+   "n7": "7"
+  },
+  "delete": "刪除",
+  "alreadyInUse": "已在使用中",
+  "monomerType": {
+   "base": "鹼基",
+   "sugar": "糖",
+   "phosphate": "磷酸"
+  }
+ },
+ "toolbar": {
+  "menu": {
+   "clear": "清空畫布",
+   "open": "開啟…",
+   "save": "另存新檔…",
+   "atomProps": "原子屬性",
+   "bondProps": "鍵屬性",
+   "undo": "復原",
+   "redo": "重做",
+   "cut": "剪下",
+   "copy": "複製",
+   "copyImage": "複製影像",
+   "copyMol": "複製為 MOL",
+   "copyKet": "複製為 KET",
+   "paste": "貼上",
+   "settings": "設定",
+   "about": "關於",
+   "reactionAutomap": "反應自動對應工具",
+   "periodTable": "週期表",
+   "extendedTable": "擴充元素表",
+   "selectAll": "全選",
+   "deselectAll": "取消全選",
+   "selectDescriptors": "選取描述符",
+   "anyAtom": "任意原子",
+   "errorMessage": "錯誤訊息"
+  },
+  "tools": {
+   "hand": "手形工具",
+   "selectRectangle": "矩形選取",
+   "selectLasso": "套索選取",
+   "selectStructure": "結構選取",
+   "selectFragment": "片段選取",
+   "erase": "擦除",
+   "chain": "碳鏈",
+   "stereochemistry": "立體化學",
+   "chargePlus": "正電荷",
+   "chargeMinus": "負電荷",
+   "rotate": "旋轉工具",
+   "flipHorizontal": "水平翻轉",
+   "flipVertical": "垂直翻轉",
+   "sgroup": "S 基團",
+   "arrowOpenAngle": "開口箭頭工具",
+   "arrowFilledTriangle": "實心三角箭頭工具",
+   "arrowFilledBow": "實心弓形箭頭工具",
+   "arrowDashedOpenAngle": "虛線開口箭頭工具",
+   "arrowFailed": "失敗反應箭頭工具",
+   "arrowRetrosynthetic": "逆合成箭頭工具",
+   "arrowBothEndsFilledTriangle": "雙向實心三角箭頭工具",
+   "arrowEquilibriumFilledHalfBow": "實心半弓形平衡箭頭工具",
+   "arrowEquilibriumFilledTriangle": "實心三角平衡箭頭工具",
+   "arrowEquilibriumOpenAngle": "開口平衡箭頭工具",
+   "arrowUnbalancedEquilibriumFilledHalfBow": "實心半弓形不對稱平衡箭頭工具",
+   "arrowUnbalancedEquilibriumOpenHalfAngle": "開口半箭頭不對稱平衡箭頭工具",
+   "arrowUnbalancedEquilibriumLargeFilledHalfBow": "大型實心半弓形不對稱平衡箭頭工具",
+   "arrowUnbalancedEquilibriumFilledHalfTriangle": "實心半三角不對稱平衡箭頭工具",
+   "arrowEllipticalArcFilledBow": "橢圓弧實心弓形箭頭工具",
+   "arrowEllipticalArcFilledTriangle": "橢圓弧實心三角箭頭工具",
+   "arrowEllipticalArcOpenAngle": "橢圓弧開口箭頭工具",
+   "arrowEllipticalArcOpenHalfAngle": "橢圓弧開口半箭頭工具",
+   "multitailArrow": "多尾箭頭工具",
+   "reactionPlus": "反應加號工具",
+   "reactionMap": "反應原子對應工具",
+   "reactionUnmap": "取消反應原子對應工具",
+   "rgroupLabel": "R 基標籤工具",
+   "rgroupFragment": "R 基片段工具",
+   "attachmentPoint": "連接點工具",
+   "createMonomer": "建立單體",
+   "shapeEllipse": "橢圓形",
+   "shapeRectangle": "矩形",
+   "shapeLine": "線條",
+   "addText": "加入文字",
+   "addImage": "加入影像",
+   "bondTypeTitles": {
+    "single": "單鍵",
+    "up": "單鍵（向上，實楔形）",
+    "down": "單鍵（向下，虛楔形）",
+    "updown": "單鍵（上／下未定）",
+    "double": "雙鍵",
+    "crossed": "雙鍵（順／反未定）",
+    "triple": "參鍵",
+    "aromatic": "芳香鍵",
+    "any": "任意鍵",
+    "hydrogen": "氫鍵",
+    "singledouble": "單／雙鍵",
+    "singlearomatic": "單／芳香鍵",
+    "doublearomatic": "雙／芳香鍵",
+    "dative": "配位鍵"
+   }
+  },
+  "server": {
+   "layout": "自動排版",
+   "clean": "整理結構",
+   "aromatize": "芳香化表示",
+   "dearomatize": "去芳香化表示",
+   "calculateCip": "計算 CIP",
+   "checkStructure": "檢查結構",
+   "calculatedValues": "計算值",
+   "recognizeMolecule": "辨識分子",
+   "viewer3d": "3D 檢視器",
+   "explicitHydrogens": "加入／移除明確氫原子"
+  },
+  "zoom": {
+   "in": "放大",
+   "out": "縮小"
+  },
+  "templates": {
+   "structureLibrary": "結構庫"
+  },
+  "functionalGroups": {
+   "title": "官能基"
+  },
+  "fullscreen": {
+   "title": "全螢幕模式"
+  },
+  "atoms": {
+   "title": "原子 {symbol}"
+  },
+  "highlight": {
+   "label": "醒目標示",
+   "noHighlight": "無醒目標示"
+  },
+  "copy": {
+   "notAvailableForSimpleObjects": "此功能不適用於簡單圖形與文字物件"
+  }
+ },
+ "toolbars": {
+  "modeControl": {
+   "molecules": "分子",
+   "macromolecules": "巨分子",
+   "switchToKetcherMode": "切換到 Ketcher 模式",
+   "switchToMacromoleculeMode": "切換到巨分子模式"
+  },
+  "zoom": {
+   "outLabel": "縮小",
+   "inLabel": "放大",
+   "reset": "縮放 100%"
+  },
+  "systemControls": {
+   "help": "說明（{shortcut}）"
+  }
+ },
+ "dialogs": {
+  "shared": {
+   "addToCanvas": "加入畫布",
+   "addToCanvasTooltip": "結構會以片段載入並加入剪貼簿",
+   "addButton": "加入",
+   "disabledSuffix": "{label} 已停用"
+  },
+  "confirm": {
+   "warning": "警告！",
+   "unsupportedSgroupQuestion": "發現不支援的 S 基團類型。要略過它並匯入結構嗎？"
+  },
+  "infoModal": {
+   "errorMessage": "錯誤訊息",
+   "pasteErrorText": "你的瀏覽器不允許以按鈕貼上剪貼簿內容，請改用快速鍵。",
+   "shortcutForPaste": "以貼上",
+   "defaultCutCopyMessage": "此動作無法由選單執行，請改用快速鍵{command}。"
+  },
+  "extendedTable": {
+   "dialogTitle": "擴充元素表"
+  },
+  "periodTable": {
+   "headerTitle": "週期表",
+   "typeSingle": "單一",
+   "typeList": "清單",
+   "typeNotList": "排除清單",
+   "tableSummary": "化學元素週期表"
+  },
+  "text": {
+   "dialogTitle": "文字編輯器",
+   "toolbarAriaLabel": "文字格式工具列",
+   "fontSizeLabel": "字型大小",
+   "textLabel": "文字：",
+   "specialSymbolsTitle": "符號"
+  },
+  "document": {
+   "save": {
+    "schemaTitle": "儲存",
+    "filenameLabel": "檔名：",
+    "formatLabel": "檔案格式：",
+    "filenameEmptyError": "檔名至少需有一個字元",
+    "filenameTooLongError": "檔名過長",
+    "filenameInvalidCharsError": "檔名不可包含下列字元：\\ / : * ? \" < > |，且不可以「.」開頭",
+    "copyToClipboard": "複製到剪貼簿",
+    "dialogTitle": "儲存結構",
+    "saveToTemplates": "存到範本",
+    "previewTab": "預覽",
+    "warningsTab": "警告",
+    "structureContainsErrorsWarning": "結構有錯誤，請檢查資料；否則以此格式儲存後可能遺失部分屬性或整個結構。"
+   },
+   "open": {
+    "dialogTitle": "開啟結構",
+    "openAsNewProject": "開啟為新專案",
+    "passwordProtectedError": "回報無法開啟；可能有密碼保護",
+    "errorProcessingFile": "處理檔案時發生錯誤"
+   },
+   "openOptions": {
+    "pasteFromClipboard": "由剪貼簿貼上",
+    "openFromFile": "由檔案開啟",
+    "dragFileHere": "或將檔案拖曳到這裡",
+    "imageRecognitionUnavailable": "影像辨識服務無法使用",
+    "unableToAcceptImage": "無法接受檔案。請確認只上傳 1 張影像。",
+    "unableToAcceptFile": "無法接受檔案。{error}",
+    "openFromImage": "由影像開啟"
+   },
+   "cdxViewer": {
+    "noEmbeddedStructures": "檔案中找不到內嵌結構",
+    "selectStructure": "選擇結構",
+    "structureN": "結構 {number}",
+    "fileLabel": "檔案：",
+    "errorLabel": "錯誤："
+   }
+  },
+  "meta": {
+   "settings": {
+    "headerTitle": "設定",
+    "openFromFile": "由檔案開啟",
+    "saveToFile": "存到檔案",
+    "reset": "重設",
+    "generalTab": "一般編輯與顯示",
+    "atomsTab": "原子",
+    "bondsTab": "鍵",
+    "stereochemistryTab": "立體化學",
+    "reactionsTab": "反應與成分",
+    "viewer3dTab": "3D 檢視器",
+    "validationTab": "驗證與計算",
+    "debuggingTab": "除錯",
+    "setAcsSettings": "套用 ACS 設定",
+    "applyLayoutNotice": "若要完整套用這些變更，需執行自動排版。",
+    "hashSpacingTooltip": "向下立體鍵虛線的間距",
+    "imageResolutionTooltip": "PNG 影像輸出品質（低 = 72 DPI，高 = 600 DPI）",
+    "showStereoFlagsTooltip": "整個分子的立體化學標籤（ABS、AND、OR、Mixed）",
+    "stereoLabelStyleTooltip": "顯示哪些立體標籤：開啟（全部）、經典（僅 OR／Mixed）、IUPAC 樣式（僅 Mixed）、關閉（無）",
+    "colorOfAbsoluteCentersTooltip": "ABS 標籤顏色（絕對組態已定義的中心）",
+    "colorOfAndCentersTooltip": "AND 標籤顏色（標記的中心兩種異構物皆有效）",
+    "colorOfOrCentersTooltip": "OR 標籤顏色（標記的中心其中一種異構物有效）",
+    "autoFadeOfStereoLabelsTooltip": "對掌中心較多時，自動淡化 AND／OR 標籤",
+    "ignoreChiralFlagTooltip": "載入檔案時個別顯示對掌中心，而非視為單一絕對組態群組",
+    "reactionComponentMarginSizeTooltip": "反應物、產物、箭頭與催化劑之間的間距",
+    "rotationStepTooltip": "旋轉工具的角度間隔（按住 CTRL 可自由旋轉）",
+    "showValenceWarningsTooltip": "價數超過上限的原子以紅色底線標示",
+    "ignoreStereochemistryErrorsTooltip": "允許立體化學無效的結構進行格式轉換",
+    "smartLayoutTooltip": "開啟時環為正多邊形，關閉時為不規則形",
+    "dearomatizeOnLoadTooltip": "載入 molfile 時將結構去芳香化。",
+    "showAtomIdsTooltip": "內部原子索引編號，用於排除結構檔問題",
+    "showBondIdsTooltip": "內部鍵索引編號，用於排除結構檔問題",
+    "showHalfBondIdsTooltip": "內部有向半鍵索引編號，除錯以外很少需要",
+    "showLoopIdsTooltip": "內部環（loop）索引編號，用於排除結構檔問題"
+   },
+   "about": {
+    "ok": "確定",
+    "version": "版本 {value}",
+    "build": "組建 {value}",
+    "buildAt": "組建時間",
+    "feedback": "意見回饋",
+    "epamLifeSciences": "EPAM Life Sciences",
+    "indigoToolkit": "Indigo Toolkit",
+    "standalone": "獨立版"
+   }
+  },
+  "process": {
+   "recognize": {
+    "changeImage": "更換影像",
+    "openAsNewProject": "開啟為新專案",
+    "dialogTitle": "由影像匯入結構",
+    "imagoVersionLabel": "Imago 版本",
+    "imagoVersionOption": "版本 {number}",
+    "originalImage": "原始影像",
+    "recognizedStructurePreview": "辨識結構預覽",
+    "previewNotSupported": "目前的瀏覽器不支援預覽 MIME 類型「{type}」",
+    "pleaseChooseImage": "請選擇影像"
+   },
+   "miew": {
+    "dialogTitle": "Miew",
+    "changingWarning": "大幅度 3D 旋轉後，立體中心可能改變",
+    "exportFailedError": "無法由 3D 檢視器匯出結構，請再試一次。",
+    "processFailedError": "無法處理 3D 結構，結構可能已損毀。",
+    "mergeCoordinatesFailedError": "無法將 3D 座標併入原始結構。",
+    "mergeMetaFailedError": "套用 3D 結構時無法保留中繼資料。"
+   },
+   "analyse": {
+    "dialogTitle": "計算值",
+    "chemicalFormula": "化學式",
+    "molecularWeight": "分子量",
+    "exactMass": "精確質量",
+    "elementalAnalysis": "元素分析",
+    "decimalPlaces": "小數位數"
+   },
+   "check": {
+    "schemaTitle": "檢查",
+    "dialogTitle": "結構檢查",
+    "checkButton": "檢查",
+    "lastCheck": "上次檢查：",
+    "warningSuffix": "{name} 警告：",
+    "noErrorsDetected": "未偵測到錯誤",
+    "options": {
+     "valence": "價數",
+     "radical": "自由基",
+     "isotopes": "同位素",
+     "pseudoatom": "虛擬原子",
+     "stereochemistry": "立體化學",
+     "chirality": "對掌性",
+     "chiralFlag": "對掌旗標",
+     "query": "查詢",
+     "overlappingAtoms": "原子重疊",
+     "overlappingBonds": "鍵重疊",
+     "rGroups": "R 基",
+     "structure3d": "3D 結構"
+    }
+   }
+  },
+  "toolbox": {
+   "automap": {
+    "dialogTitle": "反應自動對應",
+    "modeLabel": "模式",
+    "discard": "捨棄",
+    "keep": "保留",
+    "alter": "修改",
+    "clear": "清除"
+   },
+   "atom": {
+    "dialogTitle": "原子屬性",
+    "generalGroup": "一般",
+    "querySpecificGroup": "查詢專用",
+    "reactionFlagsGroup": "反應旗標",
+    "numberLabel": "編號"
+   },
+   "bond": {
+    "dialogTitle": "鍵屬性"
+   },
+   "rgroupLogic": {
+    "dialogTitle": "R 基邏輯條件",
+    "always": "一律",
+    "ifThenOption": "若 R{ifLabel} 則 R{thenLabel}"
+   },
+   "attach": {
+    "dialogTitle": "連接點"
+   },
+   "editMonomer": {
+    "dialogTitle": "編輯單體",
+    "editMonomer": "編輯單體",
+    "editAllMonomers": "編輯所有單體",
+    "removeGrouping": "移除群組",
+    "bodyTextSingle": "「編輯單體」會開啟單體建立精靈，可編輯這個單體。「移除群組」會將單體轉為純化學結構。要如何繼續？",
+    "bodyTextIdentical": "「編輯所有單體」會開啟單體建立精靈，可編輯所有選取的單體。「移除群組」會將這些單體轉為純化學結構。要如何繼續？",
+    "bodyTextNonIdentical": "「移除群組」會將這些單體轉為純化學結構。要如何繼續？"
+   },
+   "removeFG": {
+    "header": "編輯縮寫",
+    "question": "偵測到縮寫有變更。要移除結構中的縮寫資訊，並以個別原子與鍵繼續編輯嗎？",
+    "removeAbbreviation": "移除縮寫"
+   },
+   "rgroup": {
+    "dialogTitle": "R 基"
+   },
+   "sgroupDialog": {
+    "dialogTitle": "S 基團屬性",
+    "typeLabel": "類型"
+   },
+   "labelEditDialog": {
+    "dialogTitle": "編輯標籤"
+   },
+   "enhancedStereo": {
+    "dialogTitle": "增強立體化學",
+    "addToAnd": "加入 AND",
+    "addToOr": "加入 OR",
+    "group": "群組",
+    "createNewAndGroup": "建立新的 AND 群組",
+    "createNewOrGroup": "建立新的 OR 群組"
+   },
+   "structSchema": {
+    "atom": {
+     "atomType": {
+      "title": "原子類型",
+      "enumSingle": "單一",
+      "enumList": "清單",
+      "enumSpecial": "特殊"
+     },
+     "label": {
+      "title": "標籤",
+      "invalidMessage": "標籤錯誤"
+     },
+     "atomList": {
+      "title": "清單",
+      "invalidMessage": "原子清單無效"
+     },
+     "notList": {
+      "title": "排除清單"
+     },
+     "pseudo": {
+      "title": "特殊",
+      "invalidMessage": "特殊原子無效"
+     },
+     "alias": {
+      "title": "別名",
+      "invalidMessage": "前後不可有空格"
+     },
+     "charge": {
+      "title": "電荷",
+      "invalidMessage": "電荷值無效"
+     },
+     "explicitValence": {
+      "title": "價數"
+     },
+     "isotope": {
+      "title": "同位素（原子質量）",
+      "invalidMessage": "同位素值無效"
+     },
+     "radical": {
+      "title": "自由基",
+      "enumMonoradical": "單自由基",
+      "enumDiradicalSinglet": "雙自由基（單重態）",
+      "enumDiradicalTriplet": "雙自由基（三重態）"
+     },
+     "ringBondCount": {
+      "title": "環鍵數",
+      "enumAsDrawn": "依繪製"
+     },
+     "hCount": {
+      "title": "H 數"
+     },
+     "substitutionCount": {
+      "title": "取代數",
+      "enumAsDrawn": "依繪製"
+     },
+     "unsaturatedAtom": {
+      "title": "不飽和"
+     },
+     "aromaticity": {
+      "title": "芳香性",
+      "enumAromatic": "芳香族",
+      "enumAliphatic": "脂肪族"
+     },
+     "implicitHCount": {
+      "title": "隱含 H 數"
+     },
+     "ringMembership": {
+      "title": "所屬環數"
+     },
+     "ringSize": {
+      "title": "環大小"
+     },
+     "connectivity": {
+      "title": "連接數"
+     },
+     "chirality": {
+      "title": "對掌性",
+      "enumAnticlockwise": "逆時針",
+      "enumClockwise": "順時針"
+     },
+     "invRet": {
+      "title": "組態反轉",
+      "enumInverts": "反轉",
+      "enumRetains": "保留"
+     },
+     "exactChangeFlag": {
+      "title": "完全符合變化"
+     }
+    },
+    "cip": {
+     "title": "CIP"
+    },
+    "customQuery": {
+     "title": "自訂查詢",
+     "invalidMessageTooLong": "自訂查詢不可超過 {maxLength} 個字元",
+     "invalidMessageInvalid": "自訂查詢無效"
+    },
+    "labelEditField": {
+     "title": "原子",
+     "invalidMessage": "原子符號錯誤"
+    },
+    "attachmentPoints": {
+     "primary": {
+      "title": "主要連接點"
+     },
+     "secondary": {
+      "title": "次要連接點"
+     }
+    },
+    "bond": {
+     "type": {
+      "title": "類型",
+      "enumSingle": "單鍵",
+      "enumSingleUp": "單鍵（向上）",
+      "enumSingleDown": "單鍵（向下）",
+      "enumSingleUpDown": "單鍵（上／下）",
+      "enumDouble": "雙鍵",
+      "enumDoubleCisTrans": "雙鍵（順／反）",
+      "enumTriple": "參鍵",
+      "enumAromatic": "芳香鍵",
+      "enumAny": "任意",
+      "enumHydrogen": "氫鍵",
+      "enumSingleDouble": "單／雙鍵",
+      "enumSingleAromatic": "單／芳香鍵",
+      "enumDoubleAromatic": "雙／芳香鍵",
+      "enumDative": "配位鍵"
+     },
+     "topology": {
+      "title": "拓撲",
+      "enumEither": "任一",
+      "enumRing": "環",
+      "enumChain": "鏈"
+     },
+     "center": {
+      "title": "反應中心",
+      "enumUnmarked": "未標記",
+      "enumNotCenter": "非中心",
+      "enumCenter": "中心",
+      "enumNoChange": "無變化",
+      "enumMadeBroken": "形成／斷裂",
+      "enumOrderChanges": "鍵級改變",
+      "enumMadeBrokenAndChanges": "形成／斷裂與改變"
+     }
+    },
+    "sgroup": {
+     "variantData": "資料",
+     "variantMultipleGroup": "多重基團",
+     "mulCount": {
+      "title": "重複次數"
+     },
+     "variantSruPolymer": "SRU 聚合物",
+     "subscript": {
+      "title": "聚合物標籤",
+      "invalidMessage": "SRU 下標不可空白，也不可包含雙引號"
+     },
+     "repeatPattern": {
+      "title": "重複方式",
+      "enumHeadToTail": "頭對尾",
+      "enumHeadToHead": "頭對頭",
+      "enumEitherUnknown": "任一／未知"
+     },
+     "variantCopolymer": "共聚物",
+     "subtype": {
+      "title": "子類型",
+      "enumBlank": "<空白>",
+      "enumRandom": "無規",
+      "enumBlock": "嵌段",
+      "enumAlternating": "交替"
+     },
+     "variantSuperatom": "超原子",
+     "name": {
+      "title": "名稱",
+      "invalidMessage": "請為超原子命名"
+     },
+     "variantQueryComponent": "查詢成分",
+     "variantNucleotideComponent": "核苷酸成分",
+     "component": {
+      "title": "成分",
+      "enumSugar": "糖",
+      "enumBase": "鹼基",
+      "enumPhosphate": "磷酸"
+     }
+    },
+    "rgroupLogicFields": {
+     "occurrence": {
+      "title": "出現次數",
+      "invalidMessage": "數值錯誤"
+     },
+     "resth": {
+      "title": "RestH"
+     },
+     "condition": {
+      "title": "條件"
+     }
+    },
+    "attachSchema": {
+     "name": {
+      "title": "分子名稱",
+      "invalidMessage": "範本名稱必須唯一、不可空白，且不超過 128 個字元"
+     }
+    }
+   },
+   "sdata": {
+    "context": {
+     "title": "範圍"
+    },
+    "fieldName": {
+     "title": "欄位名稱",
+     "invalidMessage": "請指定欄位名稱"
+    },
+    "fieldValue": {
+     "title": "欄位值",
+     "invalidMessage": "請指定欄位值"
+    },
+    "fieldNamePlaceholder": "輸入名稱",
+    "fieldValuePlaceholder": "輸入數值"
+   },
+   "abbreviationLookup": {
+    "noMatchingResults": "沒有相符的結果",
+    "startTypingPrompt": "開始輸入原子或範本結構名稱"
+   },
+   "templateLibrary": {
+    "title": "結構庫",
+    "clickToAddToCanvas": "點一下加入畫布",
+    "saveToSdf": "存為 SDF",
+    "exportPartialFailure": "部分範本無法匯出。",
+    "searchPlaceholder": "依元素搜尋…",
+    "tabTemplateLibrary": "範本庫",
+    "tabFunctionalGroups": "官能基",
+    "tabSaltsAndSolvents": "鹽類與溶劑",
+    "noItemsFound": "找不到項目"
+   },
+   "templateAttach": {
+    "saveDialogTitle": "存到範本",
+    "editDialogTitle": "編輯範本",
+    "savedLocallyWarning": "{name} 儲存在本機，無法在其他瀏覽器或電腦上存取。",
+    "sharedComputerWarning": "請注意，使用同一部電腦與瀏覽器的其他使用者也能存取。",
+    "templatesName": "範本",
+    "editedTemplatesName": "編輯過的範本",
+    "namePlaceholder": "範本",
+    "selectedAttachmentPoints": "選取的連接點",
+    "atomIdLabel": "原子 ID：",
+    "bondIdLabel": "鍵 ID：",
+    "cancelButton": "取消",
+    "saveButton": "儲存",
+    "editButton": "編輯"
+   }
+  }
+ },
+ "components": {
+  "contextMenu": {
+   "editEllipsis": "編輯…",
+   "editSelectedAtomsEllipsis": "編輯選取的原子…",
+   "editSelectedBondsEllipsis": "編輯選取的鍵…",
+   "markAsMenu": "標記為…",
+   "enhancedStereochemistryEllipsis": "增強立體化學…",
+   "queryPropertiesMenu": "查詢屬性",
+   "queryBondsMenu": "查詢鍵",
+   "changeDirection": "變更方向",
+   "bondTypeMenu": "鍵類型",
+   "attachSGroupEllipsis": "附加 S 基團…",
+   "editSGroupEllipsis": "編輯 S 基團…",
+   "unsaturated": "不飽和",
+   "saturated": "飽和",
+   "createMonomerAction": "建立單體",
+   "expandMonomer": "展開單體",
+   "expandMonomers": "展開單體",
+   "collapseMonomer": "收合單體",
+   "collapseMonomers": "收合單體",
+   "removeGrouping": "移除群組",
+   "createMonomerItem": "建立單體",
+   "editMonomer": "編輯單體",
+   "editAllMonomers": "編輯所有 {code}（{count}）",
+   "cannotEditUnknownMonomer": "無法編輯未知或不明確的單體",
+   "selectSingleMonomerToEdit": "請選取單一單體以編輯",
+   "editingMonomersTitle": "正在編輯單體",
+   "editingMonomersQuestion": "即將編輯 {count} 個單體。確定嗎？",
+   "remove": "移除",
+   "markAsLeavingGroup": "標記為離去基",
+   "markAsConnectionPoint": "標記為連接點",
+   "removeAssignment": "移除指定",
+   "expandAbbreviation": "展開縮寫",
+   "contractAbbreviation": "收合縮寫",
+   "removeTail": "移除箭尾",
+   "addNewTail": "新增箭尾",
+   "none": "無"
+  },
+  "attachmentPointEditPopup": {
+   "title": "編輯連接點"
+  },
+  "structEditor": {
+   "queryComponent": "查詢成分"
+  },
+  "monomerCreationWizard": {
+   "types": {
+    "aminoAcid": "胺基酸",
+    "nucleotideMonomer": "核苷酸（單體）",
+    "nucleotidePreset": "核苷酸（預設組合）",
+    "chem": "CHEM"
+   },
+   "typeFieldLabel": "類型",
+   "typeFieldPlaceholder": "選擇單體類型",
+   "attributesTitle": "屬性",
+   "discardButton": "捨棄",
+   "submitButton": "送出",
+   "confirmTypeChangeTitle": "確認變更類型",
+   "confirmTypeChangeMessage": "變更類型會遺失已輸入的資料。要繼續嗎？",
+   "nonTypicalAttachmentPointsTitle": "非典型連接點",
+   "attachmentPointInfoText": "若要新增連接點，請按右鍵並將原子標記為離去基或連接點。",
+   "selectBaseAtoms": "選取構成鹼基的所有原子。",
+   "selectSugarAtoms": "選取構成糖的所有原子。",
+   "selectPhosphateAtoms": "選取構成磷酸的所有原子。",
+   "codeFieldLabel": "代碼",
+   "codeFieldPlaceholder": "例如 PEG-2",
+   "nameFieldLabel": "名稱",
+   "nameFieldPlaceholder": "例如 Diethylene Glycol",
+   "naturalAnalogueFieldLabel": "天然類似物",
+   "attachmentPointsTitle": "連接點",
+   "deleteModificationTypeTitle": "刪除修飾類型",
+   "helmLabel": "HELM",
+   "bilnLabel": "BILN",
+   "modificationAccordionTitle": "修飾",
+   "addModificationTypeButton": "新增修飾類型",
+   "aliasesAccordionTitle": "別名",
+   "presetTab": "預設組合",
+   "markAsComponent": "標記為{component}",
+   "positionFieldLabel": "位置",
+   "phosphatePositionLeft": "5' 端在左",
+   "phosphatePositionRight": "3' 端在右",
+   "removeAttachmentPoint": "移除連接點",
+   "selectAnalogue": "選擇類似物",
+   "internalAttachmentPointNameTooltip": "內部連接點的編號由磷酸位置切換決定。",
+   "notifications": {
+    "defaultAttachmentPoints": "連接點預設以氫為離去基。",
+    "emptyMandatoryFields": "必須填寫必填欄位。",
+    "invalidSymbol": "單體代碼只能包含大小寫英文字母、數字、連字號（-）、底線（_）與星號（*）。",
+    "symbolExists": "代碼在胜肽、RNA 或 CHEM 單體中必須唯一。",
+    "editingIsNotAllowed": "不允許編輯此結構。",
+    "noAttachmentPoints": "單體至少需有一個連接點。",
+    "incorrectAttachmentPointsOrder": "連接點編號必須依序排列，但可略過 R1 與 R2。",
+    "attachmentPointsNotUnique": "同一編號只能有一個連接點。",
+    "creationSuccessful": "已成功將單體加入庫。",
+    "creationRNASuccessful": "已成功將預設組合加入庫。",
+    "incontinuousStructure": "所有單體的結構必須連續。",
+    "notUniqueModificationTypes": "同一天然類似物中，每種修飾類型只能有一個胺基酸。",
+    "modificationTypeExists": "同一天然類似物中，每種修飾類型只能有一個胺基酸。",
+    "notMinimalViableStructure": "單體結構至少需有兩個以單鍵相連的原子。",
+    "impureStructure": "單體結構不可包含 S 基團、R 基、特殊原子或其他查詢屬性。",
+    "notUniqueHELMAlias": "HELM 別名在胜肽或 RNA 單體中必須唯一。",
+    "notUniqueBILNAlias": "BILN 別名在胜肽與 CHEM 單體中必須唯一。",
+    "invalidRnaPresetStructure": "RNA 預設組合成分的結構有問題，請調整結構。",
+    "rnaPresetAtomsOutsideComponents": "部分原子不屬於任何核苷酸成分（糖、鹼基或磷酸）。",
+    "rnaPresetAtomsInMultipleComponents": "部分原子屬於多個核苷酸成分。",
+    "rnaPresetMissingComponents": "預設組合至少需有兩個成分，且其中一個必須是糖。",
+    "rnaPresetInvalidSugarConnectionBonds": "糖與鹼基、糖與磷酸之間各只能有一個單鍵。",
+    "rnaPresetUnexpectedBasePhosphateBond": "磷酸與鹼基之間不可有鍵。",
+    "rnaPresetInvalidSugarBaseConnectionAttachmentPoints": "糖與鹼基的鍵必須由糖的 R3 連到鹼基的 R1。",
+    "rnaPresetInvalidSugarPhosphateConnectionAttachmentPoints": "糖與磷酸的鍵必須由一個單體的 R2 連到另一個單體的 R1。",
+    "notUniquePresetCode": "預設組合代碼不可與其他預設組合重複。",
+    "invalidPresetCode": "預設組合代碼只能包含大小寫英文字母、數字、連字號（-）、底線（_）與星號（*）。",
+    "invalidName": "單體名稱只能包含大小寫英文字母、數字、連字號（-）、底線（_）、星號（*）與空格。",
+    "invalidPhosphatePositionAttachmentPoints": "3′ 位置需要磷酸 R1 與糖 R2，5′ 位置需要磷酸 R2 與糖 R1。",
+    "phosphatePositionNotSelected": "必須選擇磷酸的位置（5' 或 3'）。",
+    "usedAttachmentPointsWarning": "刪除連接點 {points} 後，儲存時會一併刪除使用這些連接點的鍵。",
+    "aminoAcidLeavingGroupWarning": "胺基酸單體的 R1 離去基通常為氫，R2 離去基通常為羥基。要以目前的連接點繼續嗎？",
+    "sugarLeavingGroupWarning": "糖單體的 R1 與 R2 離去基通常為氫，R3 離去基通常為羥基。要以目前的連接點繼續嗎？",
+    "baseLeavingGroupWarning": "鹼基單體的 R1 離去基通常為氫。要以目前的連接點繼續嗎？",
+    "phosphateLeavingGroupWarning": "磷酸單體的 R1 與 R2 離去基通常為羥基。要以目前的連接點繼續嗎？",
+    "nucleotideLeavingGroupWarning": "核苷酸單體的 R1 離去基通常為氫，R2 離去基通常為羥基。要以目前的連接點繼續嗎？"
+   }
+  }
+ },
+ "settings": {
+  "language": {
+   "title": "語言"
+  },
+  "units": {
+   "px": "px",
+   "cm": "cm",
+   "pt": "pt",
+   "inch": "inch"
+  },
+  "fields": {
+   "resetToSelect": {
+    "title": "重設為選取工具",
+    "enumOn": "自動選取",
+    "enumAfterPaste": "貼上後自動選取",
+    "enumOff": "手動選取"
+   },
+   "rotationStep": {
+    "title": "旋轉間隔，º"
+   },
+   "showValenceWarnings": {
+    "title": "顯示價數警告"
+   },
+   "atomColoring": {
+    "title": "原子著色"
+   },
+   "showStereoFlags": {
+    "title": "顯示立體旗標"
+   },
+   "stereoLabelStyle": {
+    "title": "對掌中心標籤顯示",
+    "enumIupac": "IUPAC 樣式",
+    "enumClassic": "經典",
+    "enumOn": "開啟",
+    "enumOff": "關閉"
+   },
+   "colorOfAbsoluteCenters": {
+    "title": "ABS 中心顏色"
+   },
+   "colorOfAndCenters": {
+    "title": "AND 中心顏色"
+   },
+   "colorOfOrCenters": {
+    "title": "OR 中心顏色"
+   },
+   "colorStereogenicCenters": {
+    "title": "對掌中心著色",
+    "enumLabelsOnly": "僅標籤",
+    "enumBondsOnly": "僅鍵",
+    "enumLabelsAndBonds": "標籤與鍵",
+    "enumOff": "關閉"
+   },
+   "autoFadeOfStereoLabels": {
+    "title": "自動淡化 AND／OR 中心標籤"
+   },
+   "absFlagLabel": {
+    "title": "ABS 旗標文字"
+   },
+   "andFlagLabel": {
+    "title": "AND 旗標文字"
+   },
+   "mixedFlagLabel": {
+    "title": "Mixed 旗標文字"
+   },
+   "ignoreChiralFlag": {
+    "title": "忽略對掌旗標"
+   },
+   "orFlagLabel": {
+    "title": "OR 旗標文字"
+   },
+   "font": {
+    "title": "字型"
+   },
+   "fontsz": {
+    "title": "字型大小"
+   },
+   "fontszsub": {
+    "title": "上／下標字型大小"
+   },
+   "carbonExplicitly": {
+    "title": "明確顯示碳標籤"
+   },
+   "showCharge": {
+    "title": "顯示電荷"
+   },
+   "showValence": {
+    "title": "顯示價數"
+   },
+   "showHydrogenLabels": {
+    "title": "明確顯示氫標籤"
+   },
+   "aromaticCircle": {
+    "title": "以圓圈表示芳香鍵"
+   },
+   "bondSpacing": {
+    "title": "鍵間距",
+    "extraLabel": "長度的 %"
+   },
+   "bondThickness": {
+    "title": "鍵粗細"
+   },
+   "stereoBondWidth": {
+    "title": "立體（楔形）鍵寬度"
+   },
+   "bondLength": {
+    "title": "鍵長"
+   },
+   "reactionComponentMarginSize": {
+    "title": "反應成分邊距"
+   },
+   "hashSpacing": {
+    "title": "虛線間距"
+   },
+   "imageResolution": {
+    "title": "影像解析度",
+    "enumHigh": "高",
+    "enumLow": "低"
+   },
+   "dearomatize-on-load": {
+    "title": "載入檔案時去芳香化"
+   },
+   "valence-mode": {
+    "title": "價數模式",
+    "enumBiovia2009": "BIOVIA 2009",
+    "enumBiovia2017": "BIOVIA 2017",
+    "enumDefault": "預設"
+   },
+   "smart-layout": {
+    "title": "智慧排版"
+   },
+   "ignore-stereochemistry-errors": {
+    "title": "忽略立體化學錯誤"
+   },
+   "mass-skip-error-on-pseudoatoms": {
+    "title": "計算質量時忽略虛擬原子"
+   },
+   "gross-formula-add-rsites": {
+    "title": "計算質量時計入 R 位"
+   },
+   "aromatize-skip-superatoms": {
+    "title": "芳香化時略過超原子"
+   },
+   "gross-formula-add-isotopes": {
+    "title": "計算質量時計入同位素"
+   },
+   "showAtomIds": {
+    "title": "顯示原子 ID"
+   },
+   "showBondIds": {
+    "title": "顯示鍵 ID"
+   },
+   "showHalfBondIds": {
+    "title": "顯示半鍵 ID"
+   },
+   "showLoopIds": {
+    "title": "顯示環 ID"
+   },
+   "miewMode": {
+    "title": "顯示模式",
+    "enumLines": "線條",
+    "enumBallsAndSticks": "球棍",
+    "enumLicorice": "棒狀"
+   },
+   "miewTheme": {
+    "title": "背景顏色",
+    "enumLight": "亮色",
+    "enumDark": "暗色"
+   },
+   "miewAtomLabel": {
+    "title": "標籤著色",
+    "enumNo": "否",
+    "enumBright": "鮮明",
+    "enumBlackAndWhite": "黑白",
+    "enumBlack": "黑色"
+   }
+  }
+ },
+ "macromolecules": {
+  "topMenu": {
+   "clearCanvas": "清空畫布（{shortcut}）",
+   "open": "開啟…",
+   "saveAs": "另存新檔…",
+   "undo": "復原（{shortcut}）",
+   "redo": "重做（{shortcut}）",
+   "arrangeAsRing": "排列成環（{shortcut}）",
+   "createAntisenseStrand": "建立反義股",
+   "createRnaAntisenseStrand": "建立 RNA 反義股（{shortcut}）",
+   "createDnaAntisenseStrand": "建立 DNA 反義股（{shortcut}）"
+  },
+  "leftMenu": {
+   "handTool": "手形工具（{shortcut}）",
+   "selectRectangle": "矩形選取（{shortcut}）",
+   "lassoSelection": "套索選取（{shortcut}）",
+   "structureSelection": "結構選取（{shortcut}）",
+   "erase": "擦除（{shortcut}）",
+   "singleBond": "單鍵（1）",
+   "hydrogenBond": "氫鍵（2）"
+  },
+  "floatingTools": {
+   "flipHorizontally": "水平翻轉",
+   "flipVertically": "垂直翻轉",
+   "delete": "刪除"
+  },
+  "zoom": {
+   "zoomOutTitle": "縮小",
+   "zoomOutLabel": "縮小",
+   "zoomInTitle": "放大",
+   "zoomInLabel": "放大",
+   "zoomReset": "縮放 100%"
+  },
+  "layoutMode": {
+   "switchToSequence": "切換到序列版面模式",
+   "switchToSnake": "切換到蛇形版面模式",
+   "switchToFlex": "切換到彈性版面模式"
+  },
+  "buttons": {
+   "help": "說明（?）",
+   "about": "關於"
+  },
+  "sequenceType": {
+   "rnaTooltip": "RNA（{shortcut}）",
+   "dnaTooltip": "DNA（{shortcut}）",
+   "peptidesTooltip": "胜肽（{shortcut}）"
+  },
+  "ruler": {
+   "monomersInLine": "每行單體數"
+  },
+  "macromoleculeProperties": {
+   "calculateProperties": "計算性質（{shortcut}）",
+   "noDataAvailable": "沒有可用資料",
+   "selectMonomerForPeptides": "請選取單體、整條鏈或部分鏈",
+   "selectMonomerForNucleotides": "請選取核苷酸／核苷、整條鏈，或含核苷酸／核苷的部分鏈",
+   "isoelectricPoint": "等電點",
+   "isoelectricPointHintBefore": "等電點以胺基酸所有 pKa 值的中位數計算（數值來源：",
+   "isoelectricPointHintAfter": "）。計算只採用胺基酸的天然類似物。",
+   "extinctionCoefficient": "消光係數（1/Mcm）",
+   "extinctionCoefficientHintBefore": "280 nm 波長的消光係數計算方法來自 ",
+   "extinctionCoefficientHintAfter": " 修飾胺基酸以其天然類似物代替計算。",
+   "hydrophobicity": "疏水性",
+   "hydrophobicityHintYAxis": "y = 疏水性分數",
+   "hydrophobicityHintXAxis": "x = 胺基酸殘基位置",
+   "hydrophobicityHintBefore": "疏水性計算方法來自 ",
+   "hydrophobicityHintAfter": " 修飾胺基酸以其天然類似物代替計算。",
+   "meltingTemp": "熔解溫度（°C）",
+   "meltingTempHintBefore": "熔解溫度計算方法來自 ",
+   "meltingTempHintAfter": " 修飾鹼基以其天然類似物代替計算。",
+   "unipositiveIons": "[單價陽離子]",
+   "oligonucleotides": "[寡核苷酸]",
+   "otherMonomerCount": "其他",
+   "peptidesTab": "胜肽",
+   "rnaDnaTab": "RNA／DNA"
+  },
+  "preview": {
+   "modificationType": "修飾類型",
+   "unknownStructure": "未知結構",
+   "phosphateOnLeft": "磷酸在左側（5'）",
+   "phosphateOnRight": "磷酸在右側（3'）"
+  }
+ },
+ "macromoleculesDialogs": {
+  "monomerLibrary": {
+   "searchPlaceholder": "依名稱搜尋…",
+   "hideLibrary": "隱藏庫",
+   "showLibrary": "顯示庫",
+   "favoritesTooltip": "我的最愛",
+   "peptidesTab": "胜肽",
+   "presetsTab": "預設組合",
+   "sugarsTab": "糖",
+   "basesTab": "鹼基",
+   "phosphatesTab": "磷酸",
+   "nucleotidesTab": "核苷酸",
+   "monomersSectionHeader": "單體",
+   "presetsSectionHeader": "預設組合",
+   "toggleFavoriteAriaLabel": "切換我的最愛",
+   "autochainErrorR2": "請選取有一個可用 R2 的單體或鏈。",
+   "autochainErrorR1": "此單體沒有 R1，無法以此按鈕加入鏈。",
+   "errorModalTitle": "錯誤訊息",
+   "presetNameExists": "已有名為「{name}」的預設組合，請改用其他名稱。",
+   "invalidPreset": "無法使用名為「{name}」的預設組合，因為單體之間無法成鍵。請編輯其結構或選擇其他組合。",
+   "invalidPresetNameFormat": "預設組合代碼只能包含大小寫英文字母、數字、連字號（-）、底線（_）與星號（*）。",
+   "rnaBuilderHeader": "RNA 建構工具",
+   "saveDisabledPhosphateTooltip": "儲存前必須選擇磷酸的位置。",
+   "phosphateDisabledLeftTooltip": "糖必須有 R1，磷酸必須有 R2。",
+   "phosphateDisabledRightTooltip": "糖必須有 R2，磷酸必須有 R1。",
+   "phosphateOnLeft": "磷酸在左側",
+   "phosphateOnRight": "磷酸在右側",
+   "switchToLeft": "切換到左側",
+   "switchToRight": "切換到右側",
+   "selectPhosphatePositionAriaLabel": "選擇磷酸位置",
+   "nameYourStructure": "為你的結構命名",
+   "addToPresets": "加入預設組合",
+   "update": "更新",
+   "edit": "編輯",
+   "duplicateAndEdit": "建立複本並編輯",
+   "notSelected": "未選取",
+   "groupLabelSugar": "糖",
+   "groupLabelBase": "鹼基",
+   "groupLabelPhosphate": "磷酸",
+   "addNewPreset": "新增",
+   "filterPresetsAriaLabel": "依磷酸位置篩選預設組合",
+   "filterTitle": "篩選",
+   "fivePrimePhosphate": "5'-磷酸",
+   "threePrimePhosphate": "3'-磷酸",
+   "noPhosphateGroup": "無磷酸基",
+   "resetAll": "全部重設",
+   "setFilter": "設定"
+  },
+  "contextMenu": {
+   "copy": "複製",
+   "paste": "貼上",
+   "delete": "刪除",
+   "modifyAminoAcids": "修改胺基酸",
+   "rnaContextMenu": {
+    "duplicateAndEdit": "建立複本並編輯…",
+    "edit": "編輯…",
+    "deletePreset": "刪除預設組合"
+   },
+   "selectedMonomers": {
+    "createRnaAntisenseStrand": "建立反義 RNA 股",
+    "createDnaAntisenseStrand": "建立反義 DNA 股",
+    "arrangeAsRing": "排列成環",
+    "editAttachmentPoints": "編輯連接點…"
+   },
+   "sequenceItem": {
+    "editSequence": "編輯序列",
+    "startNewSequence": "開始新序列",
+    "createRnaAntisenseStrand": "建立 RNA 反義股",
+    "createDnaAntisenseStrand": "建立 DNA 反義股",
+    "establishHydrogenBonds": "建立氫鍵",
+    "removeHydrogenBonds": "移除氫鍵",
+    "modifyInRnaBuilder": "在 RNA 建構工具中修改…",
+    "deleteAllHydrogenBondsTitle": "刪除所有氫鍵",
+    "deleteAllHydrogenBondsConfirm": "刪除所有氫鍵會使兩條鏈分離。要繼續嗎？",
+    "nucleotidesCount": "{count} 個核苷酸",
+    "elementsCount": "{count} 個元素"
+   }
+  },
+  "settings": {
+   "title": "設定",
+   "openFromFile": "由檔案開啟",
+   "saveToFile": "存到檔案",
+   "reset": "重設",
+   "setAcsSettings": "套用 ACS 設定",
+   "importFailed": "匯入失敗：{message}",
+   "exportFailed": "匯出失敗",
+   "groups": {
+    "atoms": "原子",
+    "bonds": "鍵",
+    "stereochemistry": "立體化學",
+    "reactions": "反應與成分",
+    "general": "一般編輯與顯示",
+    "viewer3d": "3D 檢視器",
+    "validation": "驗證與計算",
+    "debug": "除錯"
+   },
+   "fields": {
+    "resetToSelect": "重設為選取工具",
+    "resetToSelectOn": "自動選取",
+    "resetToSelectAfterPaste": "貼上後自動選取",
+    "resetToSelectManual": "手動選取",
+    "rotationStep": "旋轉間隔，º",
+    "rotationStepTooltip": "旋轉工具的角度間隔（按住 CTRL 可自由旋轉）",
+    "showValenceWarnings": "顯示價數警告",
+    "showValenceWarningsTooltip": "價數超過上限的原子以紅色底線標示",
+    "atomColoring": "原子著色",
+    "font": "字型",
+    "fontsz": "字型大小",
+    "fontszUnit": "字型大小單位",
+    "fontszsub": "上／下標字型大小",
+    "fontszsubUnit": "上／下標字型大小單位",
+    "reactionComponentMarginSize": "反應成分邊距",
+    "reactionComponentMarginSizeTooltip": "反應物、產物、箭頭與催化劑之間的間距",
+    "reactionComponentMarginSizeUnit": "反應成分邊距單位",
+    "imageResolution": "影像解析度",
+    "imageResolutionTooltip": "PNG 影像輸出品質（低 = 72 DPI，高 = 600 DPI）",
+    "imageResolutionLow": "低",
+    "imageResolutionHigh": "高",
+    "showStereoFlags": "顯示立體旗標",
+    "showStereoFlagsTooltip": "整個分子的立體化學標籤（ABS、AND、OR、Mixed）",
+    "stereoLabelStyle": "對掌中心標籤顯示",
+    "stereoLabelStyleTooltip": "顯示哪些立體標籤：開啟（全部）、經典（僅 OR／Mixed）、IUPAC 樣式（僅 Mixed）、關閉（無）",
+    "stereoLabelStyleIupac": "IUPAC 樣式",
+    "stereoLabelStyleClassic": "經典",
+    "stereoLabelStyleOn": "開啟",
+    "stereoLabelStyleOff": "關閉",
+    "colorOfAbsoluteCenters": "ABS 中心顏色",
+    "colorOfAbsoluteCentersTooltip": "ABS 標籤顏色（絕對組態已定義的中心）",
+    "colorOfAndCenters": "AND 中心顏色",
+    "colorOfAndCentersTooltip": "AND 標籤顏色（標記的中心兩種異構物皆有效）",
+    "colorOfOrCenters": "OR 中心顏色",
+    "colorOfOrCentersTooltip": "OR 標籤顏色（標記的中心其中一種異構物有效）",
+    "colorStereogenicCenters": "對掌中心著色",
+    "colorStereogenicCentersLabelsOnly": "僅標籤",
+    "colorStereogenicCentersBondsOnly": "僅鍵",
+    "colorStereogenicCentersLabelsAndBonds": "標籤與鍵",
+    "colorStereogenicCentersOff": "關閉",
+    "autoFadeOfStereoLabels": "自動淡化 AND／OR 中心標籤",
+    "autoFadeOfStereoLabelsTooltip": "對掌中心較多時，自動淡化 AND／OR 標籤",
+    "absFlagLabel": "ABS 旗標文字",
+    "andFlagLabel": "AND 旗標文字",
+    "orFlagLabel": "OR 旗標文字",
+    "mixedFlagLabel": "Mixed 旗標文字",
+    "ignoreChiralFlag": "忽略對掌旗標",
+    "ignoreChiralFlagTooltip": "載入檔案時個別顯示對掌中心，而非視為單一絕對組態群組",
+    "carbonExplicitly": "明確顯示碳標籤",
+    "showCharge": "顯示電荷",
+    "showValence": "顯示價數",
+    "showHydrogenLabels": "明確顯示氫標籤",
+    "showHydrogenLabelsOff": "關閉",
+    "showHydrogenLabelsHetero": "雜原子",
+    "showHydrogenLabelsTerminal": "末端",
+    "showHydrogenLabelsTerminalAndHetero": "末端與雜原子",
+    "showHydrogenLabelsOn": "開啟",
+    "aromaticCircle": "以圓圈表示芳香鍵",
+    "bondSpacing": "鍵間距",
+    "bondThickness": "鍵粗細",
+    "bondThicknessUnit": "鍵粗細單位",
+    "stereoBondWidth": "立體（楔形）鍵寬度",
+    "stereoBondWidthUnit": "立體（楔形）鍵寬度單位",
+    "hashSpacing": "虛線間距",
+    "hashSpacingTooltip": "向下立體鍵虛線的間距",
+    "hashSpacingUnit": "虛線間距單位",
+    "smartLayout": "智慧排版",
+    "smartLayoutTooltip": "開啟時環為正多邊形，關閉時為不規則形",
+    "ignoreStereochemistryErrors": "忽略立體化學錯誤",
+    "ignoreStereochemistryErrorsTooltip": "允許立體化學無效的結構進行格式轉換",
+    "massSkipErrorOnPseudoatoms": "計算質量時忽略虛擬原子",
+    "grossFormulaAddRsites": "計算質量時計入 R 位",
+    "grossFormulaAddIsotopes": "計算質量時計入同位素",
+    "aromatizeSkipSuperatoms": "芳香化時略過超原子",
+    "dearomatizeOnLoad": "載入檔案時去芳香化",
+    "dearomatizeOnLoadTooltip": "載入 molfile 時將結構去芳香化。",
+    "miewMode": "顯示模式",
+    "miewModeLines": "線條",
+    "miewModeBallAndStick": "球棍",
+    "miewModeLicorice": "棒狀",
+    "miewTheme": "背景顏色",
+    "miewThemeLight": "亮色",
+    "miewThemeDark": "暗色",
+    "miewAtomLabel": "標籤著色",
+    "miewAtomLabelNone": "否",
+    "miewAtomLabelBright": "鮮明",
+    "miewAtomLabelBlackAndWhite": "黑白",
+    "miewAtomLabelBlack": "黑色",
+    "showAtomIds": "顯示原子 ID",
+    "showAtomIdsTooltip": "內部原子索引編號，用於排除結構檔問題",
+    "showBondIds": "顯示鍵 ID",
+    "showBondIdsTooltip": "內部鍵索引編號，用於排除結構檔問題",
+    "showHalfBondIds": "顯示半鍵 ID",
+    "showHalfBondIdsTooltip": "內部有向半鍵索引編號，除錯以外很少需要",
+    "showLoopIds": "顯示環 ID",
+    "showLoopIdsTooltip": "內部環（loop）索引編號，用於排除結構檔問題"
+   }
+  },
+  "confirmationDialog": {
+   "defaultTitle": "請確認動作"
+  },
+  "delete": {
+   "title": "刪除 RNA 預設組合",
+   "confirmationLineOne": "即將刪除",
+   "confirmationLineTwo": "RNA 預設組合「{name}」。",
+   "irreversible": "此動作無法復原。"
+  },
+  "error": {
+   "defaultTitle": "錯誤訊息"
+  },
+  "open": {
+   "title": "開啟結構",
+   "openAsNew": "開啟為新檔",
+   "addToCanvas": "加入畫布",
+   "addToCanvasTooltip": "結構會以片段載入並加入剪貼簿",
+   "convertError": "轉換錯誤！{error}",
+   "unsupportedSymbols": "不支援的符號",
+   "fileParsingError": "解析檔案時發生錯誤。",
+   "pasteFromClipboard": "由剪貼簿貼上",
+   "openFromFile": "由檔案開啟",
+   "openFromImage": "由影像開啟",
+   "orDragFileHere": "或將檔案拖曳到這裡",
+   "imageRecognitionUnavailable": "影像辨識服務無法使用"
+  },
+  "save": {
+   "title": "儲存結構",
+   "fileName": "檔名：",
+   "fileFormat": "檔案格式：",
+   "copyToClipboard": "複製到剪貼簿",
+   "convertError": "轉換錯誤！{error}",
+   "helmSmilesExportNotice": "分子會以行內 SMILES 匯出，載入時會顯示為 CHEM 單體",
+   "helmAliasExportNotice": "部分單體在 HELM 核心庫中沒有別名，將使用 Ketcher 別名匯出。",
+   "sequenceTypeRecognitionError": "辨識序列類型（RNA、DNA 或胜肽）時發生錯誤"
+  },
+  "updateSequence": {
+   "title": "更新序列",
+   "confirmText": "即將修改 {count} 個核苷酸。確定嗎？",
+   "duplexConfirmText": "即將修改 {count} 個核苷酸，並會連帶變更另外 {mirroredCount} 個核苷酸。確定嗎？"
+  },
+  "monomerConnection": {
+   "editTitle": "編輯連接點",
+   "selectTitle": "選擇連接點",
+   "reconnect": "重新連接",
+   "connect": "連接"
+  },
+  "modal": {
+   "closeWindow": "關閉視窗",
+   "expandWindow": "放大視窗",
+   "minimizeWindow": "縮小視窗"
+  },
+  "monomerName": {
+   "anyDnaBase": "任意 DNA 鹼基",
+   "ambiguousDnaBase": "不明確的 DNA 鹼基",
+   "anyRnaBase": "任意 RNA 鹼基",
+   "ambiguousRnaBase": "不明確的 RNA 鹼基",
+   "ambiguousBase": "不明確的鹼基",
+   "anyAminoAcid": "任意胺基酸",
+   "ambiguousAminoAcid": "不明確的胺基酸",
+   "ambiguousGeneric": "不明確的{class}"
+  }
+ }
+}

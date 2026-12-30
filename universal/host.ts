@@ -2,6 +2,7 @@
 // The Universal modules expect a "plugin" object with settings, svgFor, openEditor, saveExport, … (see ./plugin/main.ts).
 // Here those are provided on top of the Ketcher plugin: settings are mapped onto the existing Ketcher settings
 // (so nothing has to be migrated), and structure editing opens the Ketcher editor.
+import { printed } from "../nmrlab/print";
 import { Notice, TFile, normalizePath } from "obsidian";
 import type ChemEditPlugin from "../main";
 import { KetcherModal } from "../KetcherModal";
@@ -17,8 +18,10 @@ import { showChemicalContextMenu } from "../SharedContextMenu";
 import type { ElnData } from "./chem/eln";
 import type UniPlugin from "./plugin/main";
 import type { EditorResult, EditorModalOptions } from "./plugin/main";
-import { PromptModal, experimentTemplate, createExperimentFile, nextExperimentCode } from "./plugin/eln";
+import { PromptModal, experimentTemplate, type TemplateKind, createExperimentFile, nextExperimentCode } from "./plugin/eln";
 import { isoDate, fileStamp } from "./plugin/dates";
+import { EDITION_URL } from "../about";
+import { experimentNote } from "../nmrlab/notetexts";
 
 /** Universal setting name → Ketcher setting name (same meaning, different key). */
 const ALIAS: Record<string, string> = { elnFolder: "elnDirectory", elnMediaFolder: "mediaSavePath", journalStyle: "drawingStyle", nameLookup: "onlineLookup" };
@@ -26,7 +29,7 @@ const ALIAS: Record<string, string> = { elnFolder: "elnDirectory", elnMediaFolde
 /** Defaults for Universal settings that the Ketcher plugin has never had. */
 export const UNI_DEFAULTS = {
   bondLength: 22, colorAtoms: true, maxWidth: 640, maxHeight: 420, photoMaxPx: 1600,
-  elnTemplate: "classic", elnLockCompleted: true, userName: "", elnFolderNotes: false, elnInboxFolder: "ELN/Inbox", elnInboxAuto: true, elnPhotoOcr: true, elnShowFiles: true, elnProcedure: true, elnSimple: false, elnRecord: true, recordStamp: "", recordStampUrl: "", backupEvery: "off", backupFolder: "", stockLists: true, chemPaste: "auto", charMetrics: "hnmr, cnmr, hrms, ir, mp",
+  elnTemplate: "research", elnLockCompleted: true, userName: "", elnFolderNotes: false, elnInboxFolder: "ELN/Inbox", elnInboxAuto: true, elnPhotoOcr: true, elnShowFiles: true, elnProcedure: true, elnSimple: false, elnRecord: true, recordStamp: "", recordStampUrl: "", backupEvery: "off", backupFolder: "", stockLists: true, chemPaste: "auto", charMetrics: "hnmr, cnmr, hrms, ir, mp",
   plan: { skin: "auto", edges: "curved", density: "comfortable", formula: "auto", layout: "LR" },
 } as const;
 
@@ -65,7 +68,9 @@ export function createUniHost(plugin: ChemEditPlugin): UniPlugin {
   const host = {
     app: plugin.app,
     manifest: plugin.manifest,
-    repoUrl: "https://github.com/ruzx/obsidian-chemedit",
+    repoUrl: EDITION_URL,
+    importNmr: (file: TFile) => plugin.importNmr(file),
+    printNmr: (yaml: string, file: TFile) => printed(plugin.app, yaml, file),
     get settings() { return settingsView(plugin.settings as unknown as Record<string, unknown>); },
     saveSettings: () => plugin.saveSettings(),
 
@@ -114,21 +119,22 @@ export function createUniHost(plugin: ChemEditPlugin): UniPlugin {
     /** the "Compound library file" of the settings, suggested while typing a reagent */
     extraReagents: async (): Promise<Reagent[]> => (await getCompoundLibrary(plugin)).map((c) => ({ name: c.name, smiles: c.smiles, src: "Library" as const, extra: "library file" })),
 
-    newExperiment(folder?: string, data: ElnData = { reactants: [], products: [] }) {
+    newExperiment(folder?: string, data: ElnData = { reactants: [], products: [] }, template?: string) {
       const dir = folder ?? (host.settings.elnFolder as string);
       const suggestion = nextExperimentCode(plugin.app, dir, plugin.settings.elnPrefix || "EXP");
       new PromptModal(plugin.app, "New experiment", "Experiment code", suggestion, async (code) => {
-        const f = await host.createExperiment(data, dir, code);
+        const f = await host.createExperiment(data, dir, code, template);
         await plugin.app.workspace.getLeaf(false).openFile(f);
         new Notice(`Created ${f.basename}`);
       }).open();
     },
 
-    async createExperiment(data: ElnData, folder?: string, code?: string): Promise<TFile> {
+    async createExperiment(data: ElnData, folder?: string, code?: string, template?: string): Promise<TFile> {
       const dir = folder ?? (host.settings.elnFolder as string);
       const c = code ?? nextExperimentCode(plugin.app, dir, plugin.settings.elnPrefix || "EXP");
       const sections = (plugin.settings.elnSections || "").split(",").map((x) => x.trim()).filter(Boolean);
-      return createExperimentFile(plugin.app, dir, c, experimentTemplate(c, isoDate(), data, sections, host.settings.elnSimple ? "simple" : host.settings.elnTemplate));
+      if ((template ?? host.settings.elnTemplate) === "research") return createExperimentFile(plugin.app, dir, c, experimentNote(c, isoDate(), data));
+      return createExperimentFile(plugin.app, dir, c, experimentTemplate(c, isoDate(), data, sections, host.settings.elnSimple ? "simple" : (host.settings.elnTemplate as TemplateKind)));
     },
 
     openLab: (page?: string, focus?: string) => plugin.openLab((page ?? "overview") as never, focus),

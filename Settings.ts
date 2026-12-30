@@ -39,7 +39,7 @@ export interface ChemEditSettings {
     labFolders: Record<string, string>;
     charMetrics: string;
     photoMaxPx: number;
-    elnTemplate: 'classic' | 'electro' | 'legacy';
+    elnTemplate: 'research' | 'classic' | 'electro' | 'legacy';
     /** experiment table: the one shared with ChemEdit Universal, or the 1.x table */
     elnTable: 'shared' | 'classic';
     /** setting an experiment to Completed locks it */
@@ -85,11 +85,11 @@ export interface ChemEditSettings {
 }
 
 export const DEFAULT_SETTINGS: ChemEditSettings = {
-    language: "auto",
+    language: "zh-tw",
     enableEln: true, enableNavigator: true, enablePathways: true, enableContextMenu: true, 
     enableScripting: false, enableExcalidrawBridge: true, enableCanvasBridge: true,
     
-    userName: "", labFolders: {}, charMetrics: "hnmr, cnmr, hrms, ir, mp", photoMaxPx: 1600, elnTemplate: "classic", elnTable: "shared", elnLockCompleted: true,
+    userName: "", labFolders: {}, charMetrics: "hnmr, cnmr, hrms, ir, mp", photoMaxPx: 1600, elnTemplate: "research", elnTable: "shared", elnLockCompleted: true,
     plan: { skin: "auto", edges: "curved", density: "comfortable", formula: "auto", layout: "LR" },
 
     width: 300, height: 300, inlineWidth: 150, inlineHeight: 150, 
@@ -185,7 +185,7 @@ export class ChemEditSettingTab extends PluginSettingTab {
         new Setting(labSec).setName('Tracked analyses').setDesc('Front-matter keys shown as columns on the Analytics page.').addText(t => t.setValue(st.charMetrics).onChange(async (v) => { st.charMetrics = v; await this.plugin.saveSettings(); }));
         new Setting(labSec).setName('Photo size (px)').setDesc('Photos are downscaled to this longest side (JPEG) to keep the vault small.').addText(t => t.setValue(String(st.photoMaxPx)).onChange(async (v) => { st.photoMaxPx = parseInt(v) || 1600; await this.plugin.saveSettings(); }));
         new Setting(labSec).setName('New experiment template').setDesc('MBook lab-book layout (General Remarks → Conclusion), its electrochemistry variant, or the 1.x layout.')
-            .addDropdown(d => d.addOptions({ classic: 'Lab book (MBook)', electro: 'Lab book — electrochemistry', legacy: 'Simple (1.x)' }).setValue(st.elnTemplate).onChange(async (v) => { st.elnTemplate = v === 'electro' || v === 'legacy' ? v : 'classic'; await this.plugin.saveSettings(); }));
+            .addDropdown(d => d.addOptions({ research: 'Research record: charge table, steps, actual record, TLC, NMR (also with Simple ELN)', classic: 'Lab book (MBook)', electro: 'Lab book — electrochemistry', legacy: 'Simple (1.x)' }).setValue(st.elnTemplate).onChange(async (v) => { st.elnTemplate = v === 'research' || v === 'electro' || v === 'legacy' ? v : 'classic'; await this.plugin.saveSettings(); }));
 
         new Setting(labSec).setName('Experiment table').setDesc('The new table suggests reagents while you type and locks finished experiments. Both use the same notes. Reopen a note to see the change.')
             .addDropdown(d => d.addOptions({ shared: 'New (as in ChemEdit Universal)', classic: '1.x table' }).setValue(st.elnTable).onChange(async (v) => { st.elnTable = v === 'classic' ? 'classic' : 'shared'; await this.plugin.saveSettings(); }));

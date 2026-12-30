@@ -10,13 +10,14 @@ import { parseAny } from "../chem/index";
 import { str } from "../chem/util";
 
 export type SectionKey = "remarks" | "equipment" | "experimental" | "workup" | "analytical" | "conclusion";
+// the words may stand behind a Chinese name: "實驗步驟（Procedure）"
 export const SECTIONS: Record<SectionKey, { title: string; re: RegExp }> = {
-  remarks: { title: "General Remarks", re: /^(#{1,6})\s*(General Remarks|Aim)\b/i },
-  equipment: { title: "Chemicals & Equipment", re: /^(#{1,6})\s*Chemicals\s*(&|and)\s*Equipment/i },
-  experimental: { title: "Experimental", re: /^(#{1,6})\s*(Experimental|Procedure)\b/i },
-  workup: { title: "Work-up/Purification", re: /^(#{1,6})\s*(Work-?up|Purification|TLC\s*\/\s*Work-up)/i },
-  analytical: { title: "Analytical Data", re: /^(#{1,6})\s*(Analytical Data|Characteri[sz]ation)/i },
-  conclusion: { title: "Conclusion", re: /^(#{1,6})\s*Conclusion/i },
+  remarks: { title: "General Remarks", re: /^(#{1,6})\s*(?:[\p{Script=Han}／、]+\s*[（(]\s*)?(General Remarks|Aim)\b/iu },
+  equipment: { title: "Chemicals & Equipment", re: /^(#{1,6})\s*(?:[\p{Script=Han}／、]+\s*[（(]\s*)?Chemicals\s*(&|and)\s*Equipment/iu },
+  experimental: { title: "Experimental", re: /^(#{1,6})\s*(?:[\p{Script=Han}／、]+\s*[（(]\s*)?(Experimental|Procedure)\b/iu },
+  workup: { title: "Work-up/Purification", re: /^(#{1,6})\s*(?:[\p{Script=Han}／、]+\s*[（(]\s*)?(Work-?up|Purification|TLC\s*\/\s*Work-up)/iu },
+  analytical: { title: "Analytical Data", re: /^(#{1,6})\s*(?:[\p{Script=Han}／、]+\s*[（(]\s*)?(Analytical Data|Characteri[sz]ation)/iu },
+  conclusion: { title: "Conclusion", re: /^(#{1,6})\s*(?:[\p{Script=Han}／、]+\s*[（(]\s*)?Conclusion/iu },
 };
 const SECTION_LABEL: Record<SectionKey, string> = { remarks: "Remarks", equipment: "Equipment", experimental: "Experimental", workup: "Work-up", analytical: "Analytical", conclusion: "Conclusion" };
 
